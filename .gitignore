@@ -5,6 +5,16 @@
 ## User settings
 xcuserdata/
 
+## Build artifacts
+build_dd/
+DerivedData/
+
+## macOS
+.DS_Store
+
+## Dev tool caches
+.impeccable/
+
 ## Obj-C/Swift specific
 *.hmap
 

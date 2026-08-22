@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  html,body{margin:0;padding:0;}
+  body{background:#D4D6DC;}
+</style>
+</helmet>
+
+<div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif; background:#D4D6DC; color:#15161A; min-height:100vh; padding:56px 40px 120px;">
+
+  <!-- ========================= INTRO ========================= -->
+  <div style="max-width:1180px; margin:0 auto 60px;">
+    <div style="display:inline-flex; align-items:center; gap:8px; background:#15161A; color:#C2F046; font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.14em; font-size:12px; padding:7px 14px; border-radius:100px;">ДИЗАЙН-АУДИТ · РЕДИЗАЙН</div>
+    <h1 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:64px; line-height:.98; letter-spacing:-.01em; margin:18px 0 0;">Тренировки</h1>
+    <p style="font-size:19px; line-height:1.5; color:#3A3D45; max-width:760px; margin:16px 0 0;">Дневник прогрессии веса. Сейчас это аккуратный клон Apple Fitness. Цель редизайна — <strong>энергичный спортивный характер</strong>: крупная типографика, высокий контраст, один решительный акцент и более читаемые числа — при сохранении нативной структуры iOS (большие заголовки, сгруппированные списки, шторки, таб-бар).</p>
+  </div>
+
+  <!-- ========================= DESIGN SYSTEM ========================= -->
+  <div style="max-width:1180px; margin:0 auto 64px;">
+    <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.12em; font-size:13px; color:#6A6E78; margin-bottom:18px;">НАПРАВЛЕНИЕ — СИСТЕМА</div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px;">
+
+      <!-- Accent -->
+      <div style="background:#fff; border-radius:22px; padding:22px;">
+        <div style="font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; letter-spacing:.04em; margin-bottom:4px;">АКЦЕНТ — VOLT LIME</div>
+        <div style="font-size:13.5px; color:#5C616B; line-height:1.45; margin-bottom:16px;">Оставляю лайм как фирменный цвет (он уже спортивный), но делаю его единственным акцентом активных состояний во всех вкладках. Метрики сохраняют свой цветовой язык.</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:64px; height:56px; border-radius:12px; background:#C2F046; display:flex; align-items:flex-end; padding:7px; font-size:10px; font-weight:700; color:#0C0D10;">Lime</div>
+          <div style="flex:1; min-width:64px; height:56px; border-radius:12px; background:#27E0E6; display:flex; align-items:flex-end; padding:7px; font-size:10px; font-weight:700; color:#0C0D10;">Cyan</div>
+          <div style="flex:1; min-width:64px; height:56px; border-radius:12px; background:#FF3D72; display:flex; align-items:flex-end; padding:7px; font-size:10px; font-weight:700; color:#fff;">Magenta</div>
+          <div style="flex:1; min-width:64px; height:56px; border-radius:12px; background:#FFB020; display:flex; align-items:flex-end; padding:7px; font-size:10px; font-weight:700; color:#0C0D10;">Amber</div>
+          <div style="flex:1; min-width:64px; height:56px; border-radius:12px; background:#3B9BFF; display:flex; align-items:flex-end; padding:7px; font-size:10px; font-weight:700; color:#fff;">Azure</div>
+        </div>
+        <div style="font-size:12px; color:#8A8E98; margin-top:10px; line-height:1.4;">Тренировки · Подходы · Тоннаж · Рекорд · Сила</div>
+      </div>
+
+      <!-- Type -->
+      <div style="background:#fff; border-radius:22px; padding:22px;">
+        <div style="font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; letter-spacing:.04em; margin-bottom:4px;">ТИПОГРАФИКА</div>
+        <div style="font-size:13.5px; color:#5C616B; line-height:1.45; margin-bottom:16px;">Заголовки и крупные числа — <strong>Oswald</strong> (конденс., «стадионный» характер, поддержка кириллицы). Текст интерфейса — системный SF Pro для нативности.</div>
+        <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:46px; line-height:.95; letter-spacing:-.01em;">1,1<span style="font-size:22px; color:#9aa0aa;"> т</span></div>
+        <div style="font-family:'Oswald',sans-serif; font-weight:600; font-size:20px; margin-top:6px;">ПН · Плечи + Бицепс</div>
+        <div style="font-size:14px; color:#5C616B; margin-top:8px;">Тело: 6 упражнений · рабочий вес 16 кг — SF Pro Text, 15–17pt.</div>
+      </div>
+
+      <!-- Surfaces -->
+      <div style="background:#fff; border-radius:22px; padding:22px;">
+        <div style="font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; letter-spacing:.04em; margin-bottom:4px;">ПОВЕРХНОСТИ</div>
+        <div style="font-size:13.5px; color:#5C616B; line-height:1.45; margin-bottom:16px;">Светлая — мягкий нейтральный фон, белые карточки. Тёмная — истинно глубокий фон (#0A0B0D), а не серый, для контраста и «энергии». Радиусы 24/16/100.</div>
+        <div style="display:flex; gap:10px;">
+          <div style="flex:1; border-radius:14px; overflow:hidden; border:1px solid #E6E9EE;">
+            <div style="height:40px; background:#EAECEF;"></div>
+            <div style="height:34px; background:#fff; border-top:1px solid #E6E9EE;"></div>
+          </div>
+          <div style="flex:1; border-radius:14px; overflow:hidden;">
+            <div style="height:40px; background:#0A0B0D;"></div>
+            <div style="height:34px; background:#16181C;"></div>
+          </div>
+        </div>
+        <div style="font-size:12px; color:#8A8E98; margin-top:10px;">Светлая · Тёмная — обе на едином наборе токенов.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================= PART 1 — AUDIT ========================= -->
+  <div style="max-width:1180px; margin:0 auto 30px;">
+    <div style="display:flex; align-items:baseline; gap:14px; border-top:2px solid #15161A; padding-top:18px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px;">Часть 1</span>
+      <span style="font-size:19px; color:#3A3D45;">Аудит — что и почему чинить</span>
+    </div>
+    <p style="font-size:15px; color:#5C616B; max-width:760px; margin:10px 0 0;">Приоритет P1 (критично) → P3 (полировка). Для каждого пункта — конкретное значение, а не «сделать лучше».</p>
+  </div>
+
+  <!-- Global problems -->
+  <div style="max-width:1180px; margin:0 auto 26px;">
+    <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.1em; font-size:13px; color:#6A6E78; margin:14px 0 14px;">ГЛОБАЛЬНЫЕ ПРОБЛЕМЫ</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+
+      <div style="background:#fff; border-radius:18px; padding:20px; display:flex; gap:14px;">
+        <div style="flex:0 0 auto; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#fff; background:#FF3D72; padding:3px 9px; border-radius:7px; height:fit-content;">P1</div>
+        <div>
+          <div style="font-weight:700; font-size:16px; margin-bottom:5px;">Непоследовательный акцент в тёмной теме</div>
+          <div style="font-size:14px; color:#5C616B; line-height:1.5;">Активный таб то лайм, то салатовый; иконки «Прогресс» синие, кольца красно-зелёные. Глаз не понимает, какой цвет «главный».</div>
+          <div style="font-size:13.5px; color:#1F6E00; background:#EEF8DC; border-radius:9px; padding:8px 11px; margin-top:10px; line-height:1.45;"><strong>Fix:</strong> единый акцент <code>.fitGreen</code> (#C2F046) для всех активных состояний и primary-кнопок; цвета метрик — только для данных, не для навигации.</div>
+        </div>
+      </div>
+
+      <div style="background:#fff; border-radius:18px; padding:20px; display:flex; gap:14px;">
+        <div style="flex:0 0 auto; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#fff; background:#FF3D72; padding:3px 9px; border-radius:7px; height:fit-content;">P1</div>
+        <div>
+          <div style="font-weight:700; font-size:16px; margin-bottom:5px;">Слабая иерархия на главной</div>
+          <div style="font-size:14px; color:#5C616B; line-height:1.5;">Числа метрик, кольца и 4 пастельные карточки дней конкурируют за внимание. Нет «героя» экрана.</div>
+          <div style="font-size:13.5px; color:#1F6E00; background:#EEF8DC; border-radius:9px; padding:8px 11px; margin-top:10px; line-height:1.45;"><strong>Fix:</strong> один герой-блок недели (числа 44–52pt), дни — компактные нейтральные строки с цветным индикатором; вертикальный ритм 24/16/12.</div>
+        </div>
+      </div>
+
+      <div style="background:#fff; border-radius:18px; padding:20px; display:flex; gap:14px;">
+        <div style="flex:0 0 auto; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#0C0D10; background:#FFB020; padding:3px 9px; border-radius:7px; height:fit-content;">P2</div>
+        <div>
+          <div style="font-weight:700; font-size:16px; margin-bottom:5px;">Пастельные карточки дней снижают контраст</div>
+          <div style="font-size:14px; color:#5C616B; line-height:1.5;">Зелёная/синяя/сиреневая/бирюзовая заливки выглядят «детски», а чёрный текст на пастели даёт средний контраст.</div>
+          <div style="font-size:13.5px; color:#1F6E00; background:#EEF8DC; border-radius:9px; padding:8px 11px; margin-top:10px; line-height:1.45;"><strong>Fix:</strong> нейтральная карточка (card) + цветная полоса 4px / иконка слева. Цвет = группа мышц, а не случайная палитра.</div>
+        </div>
+      </div>
+
+      <div style="background:#fff; border-radius:18px; padding:20px; display:flex; gap:14px;">
+        <div style="flex:0 0 auto; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#0C0D10; background:#FFB020; padding:3px 9px; border-radius:7px; height:fit-content;">P2</div>
+        <div>
+          <div style="font-weight:700; font-size:16px; margin-bottom:5px;">Кольца дублируют числа</div>
+          <div style="font-size:14px; color:#5C616B; line-height:1.5;">120pt кольца справа повторяют те же 3 значения слева — низкая отдача от площади, нет контекста недели.</div>
+          <div style="font-size:13.5px; color:#1F6E00; background:#EEF8DC; border-radius:9px; padding:8px 11px; margin-top:10px; line-height:1.45;"><strong>Fix:</strong> заменить на «энергобары» по цвету метрики + 7-дневную ленту (какие дни тренировался). Числа и прогресс — в одном объекте.</div>
+        </div>
+      </div>
+
+      <div style="background:#fff; border-radius:18px; padding:20px; display:flex; gap:14px;">
+        <div style="flex:0 0 auto; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#0C0D10; background:#FFB020; padding:3px 9px; border-radius:7px; height:fit-content;">P2</div>
+        <div>
+          <div style="font-weight:700; font-size:16px; margin-bottom:5px;">Читаемость вторичного текста и целей</div>
+          <div style="font-size:14px; color:#5C616B; line-height:1.5;">«/ 8 т», «/ 60» — слишком мелкие и светлые; вес «16 кг» серым теряется рядом с зелёной схемой.</div>
+          <div style="font-size:13.5px; color:#1F6E00; background:#EEF8DC; border-radius:9px; padding:8px 11px; margin-top:10px; line-height:1.45;"><strong>Fix:</strong> вторичный текст ≥ #697077 (light) / #99A0AB (dark); цель тем же кеглем, tabular-figures; вес — основным цветом текста.</div>
+        </div>
+      </div>
+
+      <div style="background:#fff; border-radius:18px; padding:20px; display:flex; gap:14px;">
+        <div style="flex:0 0 auto; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#0C0D10; background:#C2F046; padding:3px 9px; border-radius:7px; height:fit-content;">P3</div>
+        <div>
+          <div style="font-weight:700; font-size:16px; margin-bottom:5px;">Тап-таргеты и баги символов</div>
+          <div style="font-size:14px; color:#5C616B; line-height:1.5;">«×» удаления баннера ~28pt; плейсхолдер заметки содержит ⍰ (tofu-глиф вместо эмодзи ⭐).</div>
+          <div style="font-size:13.5px; color:#1F6E00; background:#EEF8DC; border-radius:9px; padding:8px 11px; margin-top:10px; line-height:1.45;"><strong>Fix:</strong> хит-эриа ≥ 44×44pt; убрать эмодзи из плейсхолдера или заменить на текст «дропсет, пауза, PR…».</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Per-screen problems -->
+  <div style="max-width:1180px; margin:0 auto 8px;">
+    <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.1em; font-size:13px; color:#6A6E78; margin:26px 0 14px;">ПО ЭКРАНАМ — КОРОТКО</div>
+    <div style="background:#fff; border-radius:18px; padding:8px 22px;">
+      <div style="display:flex; gap:16px; padding:15px 0; border-bottom:1px solid #ECEEF2;">
+        <div style="flex:0 0 150px; font-weight:700; font-size:15px;">Планы (список)</div>
+        <div style="flex:1; font-size:14px; color:#5C616B; line-height:1.5;">Одна карточка на пустом экране. <span style="color:#1F6E00;"><strong>Fix:</strong></span> hero «активный план» с метриками (4 дня · 27 упр · посл. тренировка), карточки прочих планов ниже; крупный пустой стейт с CTA.</div>
+      </div>
+      <div style="display:flex; gap:16px; padding:15px 0; border-bottom:1px solid #ECEEF2;">
+        <div style="flex:0 0 150px; font-weight:700; font-size:15px;">Редактор дня</div>
+        <div style="flex:1; font-size:14px; color:#5C616B; line-height:1.5;">«4×8–10» зелёным + «16 кг» серым в разных колонках. <span style="color:#1F6E00;"><strong>Fix:</strong></span> выровнять схему и вес по правой колонке-решётке, вес — основным цветом; группа мышц как цветной чип.</div>
+      </div>
+      <div style="display:flex; gap:16px; padding:15px 0; border-bottom:1px solid #ECEEF2;">
+        <div style="flex:0 0 150px; font-weight:700; font-size:15px;">Редактор упражнения</div>
+        <div style="flex:1; font-size:14px; color:#5C616B; line-height:1.5;">Степперы ±1 для повторений медленны; tofu-глиф в плейсхолдере. <span style="color:#1F6E00;"><strong>Fix:</strong></span> сегмент «Фикс / Диапазон», крупные поля ввода, исправить символ.</div>
+      </div>
+      <div style="display:flex; gap:16px; padding:15px 0; border-bottom:1px solid #ECEEF2;">
+        <div style="flex:0 0 150px; font-weight:700; font-size:15px;">Прогресс (график)</div>
+        <div style="flex:1; font-size:14px; color:#5C616B; line-height:1.5;">При одной точке график пустой (ось 14–18), выглядит «сломанным». <span style="color:#1F6E00;"><strong>Fix:</strong></span> состояние «нужно ≥ 2 тренировок», точку показывать крупным маркером с подписью.</div>
+      </div>
+      <div style="display:flex; gap:16px; padding:15px 0; border-bottom:1px solid #ECEEF2;">
+        <div style="flex:0 0 150px; font-weight:700; font-size:15px;">История</div>
+        <div style="flex:1; font-size:14px; color:#5C616B; line-height:1.5;">Дата, подходы и тоннаж конкурируют в строке. <span style="color:#1F6E00;"><strong>Fix:</strong></span> бейдж дня недели слева, тоннаж — главный показатель справа, дата — третичная.</div>
+      </div>
+      <div style="display:flex; gap:16px; padding:15px 0;">
+        <div style="flex:0 0 150px; font-weight:700; font-size:15px;">Цели (шторка)</div>
+        <div style="flex:1; font-size:14px; color:#5C616B; line-height:1.5;">«8 т» красным читается как ошибка; иконки разного стиля. <span style="color:#1F6E00;"><strong>Fix:</strong></span> значения цвета метрики, единые иконки из <code>StatCategory</code>, предпросмотр колец/баров сверху.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= PART 2 — REDESIGN ========================= -->
+  <div style="max-width:1180px; margin:64px auto 30px;">
+    <div style="display:flex; align-items:baseline; gap:14px; border-top:2px solid #15161A; padding-top:18px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px;">Часть 2</span>
+      <span style="font-size:19px; color:#3A3D45;">Редизайн — мокапы экранов</span>
+    </div>
+    <p style="font-size:15px; color:#5C616B; max-width:780px; margin:10px 0 0;">Каждый экран — в светлой и тёмной теме. Справа от мокапов — что изменилось и почему. Размер кадра 390×844 (iPhone 14/15).</p>
+  </div>
+
+  <!-- ===== WORKOUT HOME ===== -->
+  <div style="max-width:1180px; margin:0 auto 18px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#fff; background:#15161A; padding:4px 11px; border-radius:8px;">01</span>
+      <span style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px;">Тренировка — главный экран</span>
+    </div>
+  </div>
+  <div style="max-width:1180px; margin:0 auto 22px; display:flex; flex-wrap:wrap; gap:40px; justify-content:center;">
+
+    <!-- LIGHT -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">СВЕТЛАЯ</div>
+      <div style="width:390px; height:844px; background:#F2F3F5; border-radius:44px; box-shadow:0 30px 60px -20px rgba(20,22,26,.35); overflow:hidden; position:relative; border:1px solid #E2E4E8;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600;">
+          <span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span>
+        </div>
+        <div style="padding:6px 20px 0;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:18px;">
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#8A8E98; letter-spacing:.02em;">ЭТА НЕДЕЛЯ</div>
+              <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:38px; line-height:1; margin:3px 0 0;">Тренировка</h2>
+            </div>
+            <div style="width:38px; height:38px; border-radius:50%; background:#E4E6EA; display:flex; align-items:center; justify-content:center; font-weight:700; color:#15161A;">А</div>
+          </div>
+
+          <div style="background:#15161A; border-radius:26px; padding:20px; color:#fff; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <div style="font-size:13px; font-weight:600; color:#9A9EA8;">ОБЪЁМ ЗА НЕДЕЛЮ</div>
+              <div style="font-size:12px; font-weight:600; color:#C2F046;">+18% к прошлой</div>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px; margin:6px 0 18px;">
+              <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:60px; line-height:.9;">1,1</span>
+              <span style="font-family:'Oswald',sans-serif; font-weight:600; font-size:24px; color:#9A9EA8;">т тоннаж</span>
+            </div>
+            <div style="display:flex; gap:7px; margin-bottom:16px;">
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#C2F046;"></div><div style="font-size:11px; color:#9A9EA8; margin-top:5px;">Пн</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#2A2D33;"></div><div style="font-size:11px; color:#9A9EA8; margin-top:5px;">Вт</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#C2F046;"></div><div style="font-size:11px; color:#9A9EA8; margin-top:5px;">Ср</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#2A2D33;"></div><div style="font-size:11px; color:#9A9EA8; margin-top:5px;">Чт</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#C2F046;"></div><div style="font-size:11px; color:#9A9EA8; margin-top:5px;">Пт</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#2A2D33;"></div><div style="font-size:11px; color:#9A9EA8; margin-top:5px;">Сб</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; border:1.5px dashed #3A3D45;"></div><div style="font-size:11px; color:#C2F046; margin-top:5px;">Вс</div></div>
+            </div>
+            <div style="display:flex; gap:18px;">
+              <div style="flex:1;"><div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span style="color:#9A9EA8;">Тренировки</span><span style="font-weight:700;">3/4</span></div><div style="height:5px; border-radius:3px; background:#2A2D33;"><div style="width:75%; height:100%; border-radius:3px; background:#C2F046;"></div></div></div>
+              <div style="flex:1;"><div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span style="color:#9A9EA8;">Подходы</span><span style="font-weight:700;">42/60</span></div><div style="height:5px; border-radius:3px; background:#2A2D33;"><div style="width:70%; height:100%; border-radius:3px; background:#27E0E6;"></div></div></div>
+            </div>
+          </div>
+
+          <div style="font-size:13px; font-weight:700; color:#6A6E78; letter-spacing:.04em; margin:18px 4px 10px;">ПЛАН НА СЕГОДНЯ</div>
+
+          <div style="background:#fff; border-radius:18px; padding:16px; display:flex; align-items:center; gap:14px; margin-bottom:9px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+            <div style="width:4px; height:46px; border-radius:3px; background:#C2F046;"></div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:17px;">Плечи + Бицепс</div>
+              <div style="font-size:14px; color:#697077; margin-top:2px;">6 упражнений · ~45 мин</div>
+            </div>
+            <div style="background:#C2F046; color:#0C0D10; font-weight:700; font-size:15px; padding:11px 18px; border-radius:13px;">Начать</div>
+          </div>
+          <div style="background:#fff; border-radius:18px; padding:16px; display:flex; align-items:center; gap:14px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+            <div style="width:4px; height:46px; border-radius:3px; background:#3B9BFF;"></div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:17px;">Спина + Трицепс</div>
+              <div style="font-size:14px; color:#697077; margin-top:2px;">7 упражнений · завтра</div>
+            </div>
+            <div style="color:#B6BAC2; font-size:20px;">›</div>
+          </div>
+        </div>
+
+        <div style="position:absolute; left:14px; right:14px; bottom:14px; height:64px; background:rgba(255,255,255,.86); backdrop-filter:blur(20px); border-radius:24px; display:flex; align-items:center; justify-content:space-around; box-shadow:0 8px 30px -8px rgba(20,22,26,.25); border:1px solid rgba(0,0,0,.04);">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#15161A;"><span style="font-size:19px;">􀢗</span><span style="font-size:10px; font-weight:700;">Тренировка</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀐫</span><span style="font-size:10px; font-weight:600;">Планы</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀜮</span><span style="font-size:10px; font-weight:600;">Прогресс</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀉟</span><span style="font-size:10px; font-weight:600;">История</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DARK -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">ТЁМНАЯ</div>
+      <div style="width:390px; height:844px; background:#0A0B0D; border-radius:44px; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); overflow:hidden; position:relative; border:1px solid #1C1E22;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600; color:#fff;">
+          <span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span>
+        </div>
+        <div style="padding:6px 20px 0;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:18px;">
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#7B8089; letter-spacing:.02em;">ЭТА НЕДЕЛЯ</div>
+              <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:38px; line-height:1; margin:3px 0 0; color:#fff;">Тренировка</h2>
+            </div>
+            <div style="width:38px; height:38px; border-radius:50%; background:#1C1E22; display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff;">А</div>
+          </div>
+
+          <div style="background:linear-gradient(160deg,#1A1D22,#101216); border:1px solid #25282E; border-radius:26px; padding:20px; color:#fff; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <div style="font-size:13px; font-weight:600; color:#7B8089;">ОБЪЁМ ЗА НЕДЕЛЮ</div>
+              <div style="font-size:12px; font-weight:600; color:#C2F046;">+18% к прошлой</div>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px; margin:6px 0 18px;">
+              <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:60px; line-height:.9; color:#C2F046;">1,1</span>
+              <span style="font-family:'Oswald',sans-serif; font-weight:600; font-size:24px; color:#7B8089;">т тоннаж</span>
+            </div>
+            <div style="display:flex; gap:7px; margin-bottom:16px;">
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#C2F046;"></div><div style="font-size:11px; color:#7B8089; margin-top:5px;">Пн</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#23262C;"></div><div style="font-size:11px; color:#7B8089; margin-top:5px;">Вт</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#C2F046;"></div><div style="font-size:11px; color:#7B8089; margin-top:5px;">Ср</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#23262C;"></div><div style="font-size:11px; color:#7B8089; margin-top:5px;">Чт</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#C2F046;"></div><div style="font-size:11px; color:#7B8089; margin-top:5px;">Пт</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; background:#23262C;"></div><div style="font-size:11px; color:#7B8089; margin-top:5px;">Сб</div></div>
+              <div style="flex:1; text-align:center;"><div style="height:30px; border-radius:7px; border:1.5px dashed #3A3D45;"></div><div style="font-size:11px; color:#C2F046; margin-top:5px;">Вс</div></div>
+            </div>
+            <div style="display:flex; gap:18px;">
+              <div style="flex:1;"><div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span style="color:#7B8089;">Тренировки</span><span style="font-weight:700; color:#fff;">3/4</span></div><div style="height:5px; border-radius:3px; background:#23262C;"><div style="width:75%; height:100%; border-radius:3px; background:#C2F046;"></div></div></div>
+              <div style="flex:1;"><div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span style="color:#7B8089;">Подходы</span><span style="font-weight:700; color:#fff;">42/60</span></div><div style="height:5px; border-radius:3px; background:#23262C;"><div style="width:70%; height:100%; border-radius:3px; background:#27E0E6;"></div></div></div>
+            </div>
+          </div>
+
+          <div style="font-size:13px; font-weight:700; color:#7B8089; letter-spacing:.04em; margin:18px 4px 10px;">ПЛАН НА СЕГОДНЯ</div>
+
+          <div style="background:#16181C; border-radius:18px; padding:16px; display:flex; align-items:center; gap:14px; margin-bottom:9px; border:1px solid #20242A;">
+            <div style="width:4px; height:46px; border-radius:3px; background:#C2F046;"></div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:17px; color:#fff;">Плечи + Бицепс</div>
+              <div style="font-size:14px; color:#8A9099; margin-top:2px;">6 упражнений · ~45 мин</div>
+            </div>
+            <div style="background:#C2F046; color:#0C0D10; font-weight:700; font-size:15px; padding:11px 18px; border-radius:13px;">Начать</div>
+          </div>
+          <div style="background:#16181C; border-radius:18px; padding:16px; display:flex; align-items:center; gap:14px; border:1px solid #20242A;">
+            <div style="width:4px; height:46px; border-radius:3px; background:#3B9BFF;"></div>
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:17px; color:#fff;">Спина + Трицепс</div>
+              <div style="font-size:14px; color:#8A9099; margin-top:2px;">7 упражнений · завтра</div>
+            </div>
+            <div style="color:#4A4E56; font-size:20px;">›</div>
+          </div>
+        </div>
+
+        <div style="position:absolute; left:14px; right:14px; bottom:14px; height:64px; background:rgba(22,24,28,.82); backdrop-filter:blur(20px); border-radius:24px; display:flex; align-items:center; justify-content:space-around; border:1px solid rgba(255,255,255,.06);">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#C2F046;"><span style="font-size:19px;">􀢗</span><span style="font-size:10px; font-weight:700;">Тренировка</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#6A6E78;"><span style="font-size:19px;">􀐫</span><span style="font-size:10px; font-weight:600;">Планы</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#6A6E78;"><span style="font-size:19px;">􀜮</span><span style="font-size:10px; font-weight:600;">Прогресс</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#6A6E78;"><span style="font-size:19px;">􀉟</span><span style="font-size:10px; font-weight:600;">История</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 56px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Один герой вместо колец</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Чёрная карточка с тоннажем 60pt — главный объект экрана. Кольца убраны: 7-дневная лента сразу показывает, в какие дни была тренировка, чего кольца не давали.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Метрики как энергобары</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Прогресс и число в одном объекте, цвет = метрика (лайм/циан). Больше нет дублирования «число слева — кольцо справа».</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Дни — нейтральные строки</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Вместо пастельных плиток — карточки с цветной полосой группы мышц (4px) и явным CTA «Начать» на сегодняшнем дне (тап-таргет 44pt+).</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Тёмная = глубокий чёрный</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Фон #0A0B0D, лайм-число светится. Единый акцент: активный таб, бары и кнопка — один и тот же лайм.</div></div>
+  </div>
+
+  <!-- ===== ACTIVE SESSION ===== -->
+  <div style="max-width:1180px; margin:0 auto 18px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#fff; background:#15161A; padding:4px 11px; border-radius:8px;">02</span>
+      <span style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px;">Активная сессия — живое логирование</span>
+      <span style="font-size:13px; color:#8A8E98; background:#E4E6EA; padding:3px 10px; border-radius:100px;">сердце приложения</span>
+    </div>
+  </div>
+  <div style="max-width:1180px; margin:0 auto 22px; display:flex; flex-wrap:wrap; gap:40px; justify-content:center;">
+
+    <!-- LIGHT -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">СВЕТЛАЯ</div>
+      <div style="width:390px; height:844px; background:#F2F3F5; border-radius:44px; box-shadow:0 30px 60px -20px rgba(20,22,26,.35); overflow:hidden; position:relative; border:1px solid #E2E4E8;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600;">
+          <span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span>
+        </div>
+        <!-- nav -->
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 20px 6px;">
+          <span style="font-size:16px; color:#697077; font-weight:600;">‹ План</span>
+          <div style="display:flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:#FF3D72;"><span style="width:8px; height:8px; border-radius:50%; background:#FF3D72; display:inline-block;"></span>34:12</div>
+          <span style="font-size:15px; font-weight:700; color:#0C0D10; background:#C2F046; padding:7px 14px; border-radius:11px;">Готово</span>
+        </div>
+        <div style="padding:6px 20px 0;">
+          <!-- exercise header -->
+          <div style="margin:6px 2px 14px;">
+            <div style="font-size:12px; font-weight:700; color:#8A8E98; letter-spacing:.06em;">УПРАЖНЕНИЕ 2 ИЗ 6</div>
+            <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:32px; line-height:1; margin:5px 0 10px; text-transform:uppercase;">Жим гантелей сидя</h2>
+            <div style="display:flex; gap:5px;">
+              <div style="flex:1; height:4px; border-radius:2px; background:#C2F046;"></div>
+              <div style="flex:1; height:4px; border-radius:2px; background:#C2F046;"></div>
+              <div style="flex:1; height:4px; border-radius:2px; background:#D7DAE0;"></div>
+              <div style="flex:1; height:4px; border-radius:2px; background:#D7DAE0;"></div>
+              <div style="flex:1; height:4px; border-radius:2px; background:#D7DAE0;"></div>
+              <div style="flex:1; height:4px; border-radius:2px; background:#D7DAE0;"></div>
+            </div>
+          </div>
+
+          <!-- input hero -->
+          <div style="background:#15161A; border-radius:24px; padding:18px; margin-bottom:14px;">
+            <div style="display:flex; gap:12px; margin-bottom:14px;">
+              <div style="flex:1; background:#202227; border-radius:16px; padding:14px 10px; text-align:center;">
+                <div style="font-size:11px; font-weight:700; color:#9A9EA8; letter-spacing:.05em; margin-bottom:4px;">ВЕС, КГ</div>
+                <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:44px; line-height:.9; color:#fff;">18</div>
+                <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;"><span style="width:30px; height:30px; border-radius:9px; background:#2D3036; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">−</span><span style="width:30px; height:30px; border-radius:9px; background:#2D3036; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">+</span></div>
+              </div>
+              <div style="flex:1; background:#202227; border-radius:16px; padding:14px 10px; text-align:center;">
+                <div style="font-size:11px; font-weight:700; color:#9A9EA8; letter-spacing:.05em; margin-bottom:4px;">ПОВТОРЫ</div>
+                <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:44px; line-height:.9; color:#fff;">10</div>
+                <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;"><span style="width:30px; height:30px; border-radius:9px; background:#2D3036; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">−</span><span style="width:30px; height:30px; border-radius:9px; background:#2D3036; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">+</span></div>
+              </div>
+            </div>
+            <div style="background:#C2F046; color:#0C0D10; font-weight:700; font-size:17px; text-align:center; padding:15px; border-radius:15px;">Записать подход</div>
+          </div>
+
+          <!-- rest timer -->
+          <div style="display:flex; align-items:center; gap:12px; background:#fff; border-radius:16px; padding:12px 16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+            <div style="width:34px; height:34px; border-radius:50%; border:3px solid #27E0E6; border-right-color:#E4E6EA; transform:rotate(45deg);"></div>
+            <div style="flex:1;"><div style="font-weight:700; font-size:15px;">Отдых</div><div style="font-size:13px; color:#697077;">До следующего подхода</div></div>
+            <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:26px; color:#15161A;">1:18</div>
+          </div>
+
+          <!-- logged sets -->
+          <div style="font-size:12px; font-weight:700; color:#6A6E78; letter-spacing:.05em; margin:4px 4px 8px;">ВЫПОЛНЕНО · 3 ПОДХОДА</div>
+          <div style="background:#fff; border-radius:16px; padding:4px 14px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+            <div style="display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid #EEF0F3;">
+              <div style="width:26px; height:26px; border-radius:8px; background:#C2F046; color:#0C0D10; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center;">1</div>
+              <div style="flex:1; font-size:15px;"><strong>18</strong> кг × <strong>10</strong></div>
+              <div style="font-size:12px; font-weight:700; color:#0C0D10; background:#C2F046; padding:3px 9px; border-radius:7px;">PR</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid #EEF0F3;">
+              <div style="width:26px; height:26px; border-radius:8px; background:#E4E6EA; color:#15161A; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center;">2</div>
+              <div style="flex:1; font-size:15px;"><strong>18</strong> кг × <strong>9</strong></div>
+              <div style="font-size:13px; color:#9AA0AA;">8,5 т</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:11px 0;">
+              <div style="width:26px; height:26px; border-radius:8px; background:#E4E6EA; color:#15161A; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center;">3</div>
+              <div style="flex:1; font-size:15px;"><strong>16</strong> кг × <strong>10</strong></div>
+              <div style="font-size:13px; color:#9AA0AA;">8,0 т</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DARK -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">ТЁМНАЯ</div>
+      <div style="width:390px; height:844px; background:#0A0B0D; border-radius:44px; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); overflow:hidden; position:relative; border:1px solid #1C1E22;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600; color:#fff;">
+          <span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 20px 6px;">
+          <span style="font-size:16px; color:#8A9099; font-weight:600;">‹ План</span>
+          <div style="display:flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:#FF5C86;"><span style="width:8px; height:8px; border-radius:50%; background:#FF3D72; display:inline-block;"></span>34:12</div>
+          <span style="font-size:15px; font-weight:700; color:#0C0D10; background:#C2F046; padding:7px 14px; border-radius:11px;">Готово</span>
+        </div>
+        <div style="padding:6px 20px 0;">
+          <div style="margin:6px 2px 14px;">
+            <div style="font-size:12px; font-weight:700; color:#7B8089; letter-spacing:.06em;">УПРАЖНЕНИЕ 2 ИЗ 6</div>
+            <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:32px; line-height:1; margin:5px 0 10px; text-transform:uppercase; color:#fff;">Жим гантелей сидя</h2>
+            <div style="display:flex; gap:5px;">
+              <div style="flex:1; height:4px; border-radius:2px; background:#C2F046;"></div>
+              <div style="flex:1; height:4px; border-radius:2px; background:#C2F046;"></div>
+              <div style="flex:1; height:4px; border-radius:2px; background:#23262C;"></div>
+              <div style="flex:1; height:4px; border-radius:2px; background:#23262C;"></div>
+              <div style="flex:1; height:4px; border-radius:2px; background:#23262C;"></div>
+              <div style="flex:1; height:4px; border-radius:2px; background:#23262C;"></div>
+            </div>
+          </div>
+
+          <div style="background:#16181C; border:1px solid #20242A; border-radius:24px; padding:18px; margin-bottom:14px;">
+            <div style="display:flex; gap:12px; margin-bottom:14px;">
+              <div style="flex:1; background:#23262C; border-radius:16px; padding:14px 10px; text-align:center;">
+                <div style="font-size:11px; font-weight:700; color:#7B8089; letter-spacing:.05em; margin-bottom:4px;">ВЕС, КГ</div>
+                <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:44px; line-height:.9; color:#fff;">18</div>
+                <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;"><span style="width:30px; height:30px; border-radius:9px; background:#0E0F12; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">−</span><span style="width:30px; height:30px; border-radius:9px; background:#0E0F12; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">+</span></div>
+              </div>
+              <div style="flex:1; background:#23262C; border-radius:16px; padding:14px 10px; text-align:center;">
+                <div style="font-size:11px; font-weight:700; color:#7B8089; letter-spacing:.05em; margin-bottom:4px;">ПОВТОРЫ</div>
+                <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:44px; line-height:.9; color:#fff;">10</div>
+                <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;"><span style="width:30px; height:30px; border-radius:9px; background:#0E0F12; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">−</span><span style="width:30px; height:30px; border-radius:9px; background:#0E0F12; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">+</span></div>
+              </div>
+            </div>
+            <div style="background:#C2F046; color:#0C0D10; font-weight:700; font-size:17px; text-align:center; padding:15px; border-radius:15px;">Записать подход</div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; background:#16181C; border:1px solid #20242A; border-radius:16px; padding:12px 16px; margin-bottom:14px;">
+            <div style="width:34px; height:34px; border-radius:50%; border:3px solid #27E0E6; border-right-color:#23262C; transform:rotate(45deg);"></div>
+            <div style="flex:1;"><div style="font-weight:700; font-size:15px; color:#fff;">Отдых</div><div style="font-size:13px; color:#8A9099;">До следующего подхода</div></div>
+            <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:26px; color:#27E0E6;">1:18</div>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:#7B8089; letter-spacing:.05em; margin:4px 4px 8px;">ВЫПОЛНЕНО · 3 ПОДХОДА</div>
+          <div style="background:#16181C; border:1px solid #20242A; border-radius:16px; padding:4px 14px;">
+            <div style="display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid #20242A;">
+              <div style="width:26px; height:26px; border-radius:8px; background:#C2F046; color:#0C0D10; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center;">1</div>
+              <div style="flex:1; font-size:15px; color:#fff;"><strong>18</strong> кг × <strong>10</strong></div>
+              <div style="font-size:12px; font-weight:700; color:#0C0D10; background:#C2F046; padding:3px 9px; border-radius:7px;">PR</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid #20242A;">
+              <div style="width:26px; height:26px; border-radius:8px; background:#23262C; color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center;">2</div>
+              <div style="flex:1; font-size:15px; color:#fff;"><strong>18</strong> кг × <strong>9</strong></div>
+              <div style="font-size:13px; color:#6A6E78;">8,5 т</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:11px 0;">
+              <div style="width:26px; height:26px; border-radius:8px; background:#23262C; color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center;">3</div>
+              <div style="flex:1; font-size:15px; color:#fff;"><strong>16</strong> кг × <strong>10</strong></div>
+              <div style="font-size:13px; color:#6A6E78;">8,0 т</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 56px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Ввод — крупные тайлы</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Вес и повторы — числа 44pt в тёмной карточке-герое. Степперы 30pt (≥44pt хит-эриа), тап по числу открывает клавиатуру для быстрого ввода.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Прогресс упражнений</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Полоски «2 из 6» сверху показывают, сколько упражнений пройдено. Таймер тренировки вынесен в навбар, чтобы всегда быть на виду.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Таймер отдыха — карточка</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Циан-кольцо обратного отсчёта вместо текстовой строки. Отдельный блок, не теряется среди подходов.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">PR-бейдж = лайм, не золото</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Рекорд подсвечивается фирменным лаймом и номером подхода. Тоннаж каждого подхода — третичный, не отвлекает.</div></div>
+  </div>
+
+  <!-- ===== PROGRESS ===== -->
+  <div style="max-width:1180px; margin:0 auto 18px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#fff; background:#15161A; padding:4px 11px; border-radius:8px;">03</span>
+      <span style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px;">Прогресс — список и график упражнения</span>
+    </div>
+  </div>
+  <div style="max-width:1180px; margin:0 auto 22px; display:flex; flex-wrap:wrap; gap:40px; justify-content:center;">
+
+    <!-- LIGHT: list -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">СВЕТЛАЯ · СПИСОК</div>
+      <div style="width:390px; height:844px; background:#F2F3F5; border-radius:44px; box-shadow:0 30px 60px -20px rgba(20,22,26,.35); overflow:hidden; position:relative; border:1px solid #E2E4E8;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600;"><span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span></div>
+        <div style="padding:6px 20px 0;">
+          <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:38px; line-height:1; margin:6px 0 4px;">Прогресс</h2>
+          <div style="font-size:14px; color:#697077; margin-bottom:16px;">Рабочий вес по упражнениям</div>
+
+          <div style="display:flex; gap:8px; margin-bottom:16px;">
+            <span style="font-size:13px; font-weight:700; color:#0C0D10; background:#C2F046; padding:7px 14px; border-radius:100px;">Все</span>
+            <span style="font-size:13px; font-weight:600; color:#697077; background:#E4E6EA; padding:7px 14px; border-radius:100px;">Грудь</span>
+            <span style="font-size:13px; font-weight:600; color:#697077; background:#E4E6EA; padding:7px 14px; border-radius:100px;">Спина</span>
+            <span style="font-size:13px; font-weight:600; color:#697077; background:#E4E6EA; padding:7px 14px; border-radius:100px;">Ноги</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div style="background:#fff; border-radius:16px; padding:15px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+              <div style="flex:1;"><div style="font-weight:700; font-size:16px;">Жим штанги лёжа</div><div style="font-size:13px; color:#697077; margin-top:2px;">Грудь · 12 тренировок</div></div>
+              <svg width="56" height="28" viewBox="0 0 56 28"><polyline points="2,22 16,18 30,12 44,9 54,4" fill="none" stroke="#C2F046" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div style="text-align:right;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:22px;">60</div><div style="font-size:11px; font-weight:700; color:#1F8A3B;">+8 кг</div></div>
+            </div>
+            <div style="background:#fff; border-radius:16px; padding:15px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+              <div style="flex:1;"><div style="font-weight:700; font-size:16px;">Приседания</div><div style="font-size:13px; color:#697077; margin-top:2px;">Ноги · 10 тренировок</div></div>
+              <svg width="56" height="28" viewBox="0 0 56 28"><polyline points="2,20 16,17 30,14 44,8 54,6" fill="none" stroke="#C2F046" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div style="text-align:right;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:22px;">85</div><div style="font-size:11px; font-weight:700; color:#1F8A3B;">+15 кг</div></div>
+            </div>
+            <div style="background:#fff; border-radius:16px; padding:15px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+              <div style="flex:1;"><div style="font-weight:700; font-size:16px;">Тяга верхнего блока</div><div style="font-size:13px; color:#697077; margin-top:2px;">Спина · 9 тренировок</div></div>
+              <svg width="56" height="28" viewBox="0 0 56 28"><polyline points="2,16 16,17 30,12 44,11 54,7" fill="none" stroke="#C2F046" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div style="text-align:right;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:22px;">50</div><div style="font-size:11px; font-weight:700; color:#1F8A3B;">+5 кг</div></div>
+            </div>
+            <div style="background:#fff; border-radius:16px; padding:15px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+              <div style="flex:1;"><div style="font-weight:700; font-size:16px;">Жим гантелей сидя</div><div style="font-size:13px; color:#697077; margin-top:2px;">Плечи · 1 тренировка</div></div>
+              <div style="font-size:12px; color:#9AA0AA; font-style:italic;">нужно ≥ 2</div>
+              <div style="text-align:right;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:22px;">18</div><div style="font-size:11px; color:#9AA0AA;">старт</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute; left:14px; right:14px; bottom:14px; height:64px; background:rgba(255,255,255,.86); backdrop-filter:blur(20px); border-radius:24px; display:flex; align-items:center; justify-content:space-around; box-shadow:0 8px 30px -8px rgba(20,22,26,.25); border:1px solid rgba(0,0,0,.04);">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀢗</span><span style="font-size:10px; font-weight:600;">Тренировка</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀐫</span><span style="font-size:10px; font-weight:600;">Планы</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#15161A;"><span style="font-size:19px;">􀜮</span><span style="font-size:10px; font-weight:700;">Прогресс</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀉟</span><span style="font-size:10px; font-weight:600;">История</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DARK: chart -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">ТЁМНАЯ · ГРАФИК</div>
+      <div style="width:390px; height:844px; background:#0A0B0D; border-radius:44px; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); overflow:hidden; position:relative; border:1px solid #1C1E22;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600; color:#fff;"><span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span></div>
+        <div style="padding:6px 20px 0;">
+          <div style="font-size:16px; color:#8A9099; font-weight:600; padding:8px 0 12px;">‹ Прогресс</div>
+          <div style="font-size:12px; font-weight:700; color:#7B8089; letter-spacing:.06em;">ГРУДЬ</div>
+          <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px; line-height:1; margin:4px 0 16px; text-transform:uppercase; color:#fff;">Жим штанги лёжа</h2>
+
+          <div style="display:flex; gap:10px; margin-bottom:16px;">
+            <div style="flex:1; background:#16181C; border:1px solid #20242A; border-radius:16px; padding:13px 14px;"><div style="font-size:11px; color:#7B8089; font-weight:700;">ТЕКУЩИЙ</div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px; color:#C2F046; line-height:1; margin-top:3px;">60<span style="font-size:15px; color:#7B8089;"> кг</span></div></div>
+            <div style="flex:1; background:#16181C; border:1px solid #20242A; border-radius:16px; padding:13px 14px;"><div style="font-size:11px; color:#7B8089; font-weight:700;">РЕКОРД</div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px; color:#fff; line-height:1; margin-top:3px;">62<span style="font-size:15px; color:#7B8089;"> кг</span></div></div>
+            <div style="flex:1; background:#16181C; border:1px solid #20242A; border-radius:16px; padding:13px 14px;"><div style="font-size:11px; color:#7B8089; font-weight:700;">РОСТ</div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px; color:#27E0E6; line-height:1; margin-top:3px;">+15<span style="font-size:15px; color:#7B8089;">%</span></div></div>
+          </div>
+
+          <div style="background:#16181C; border:1px solid #20242A; border-radius:20px; padding:18px 16px 12px;">
+            <div style="font-size:12px; font-weight:700; color:#7B8089; margin-bottom:10px;">РАБОЧИЙ ВЕС · 12 ТРЕНИРОВОК</div>
+            <svg width="100%" height="180" viewBox="0 0 320 180" preserveAspectRatio="none">
+              <line x1="0" y1="20" x2="320" y2="20" stroke="#20242A" stroke-width="1"/>
+              <line x1="0" y1="70" x2="320" y2="70" stroke="#20242A" stroke-width="1"/>
+              <line x1="0" y1="120" x2="320" y2="120" stroke="#20242A" stroke-width="1"/>
+              <line x1="0" y1="170" x2="320" y2="170" stroke="#20242A" stroke-width="1"/>
+              <defs><linearGradient id="fillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2F046" stop-opacity="0.25"/><stop offset="1" stop-color="#C2F046" stop-opacity="0"/></linearGradient></defs>
+              <path d="M10,150 L40,140 L75,130 L110,128 L145,108 L180,100 L215,78 L250,70 L285,52 L310,40 L310,170 L10,170 Z" fill="url(#fillg)"/>
+              <polyline points="10,150 40,140 75,130 110,128 145,108 180,100 215,78 250,70 285,52 310,40" fill="none" stroke="#C2F046" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="310" cy="40" r="5.5" fill="#C2F046" stroke="#16181C" stroke-width="2.5"/>
+            </svg>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#6A6E78; margin-top:6px;"><span>Янв</span><span>Мар</span><span>Май</span><span>Июл</span></div>
+          </div>
+
+          <div style="display:flex; gap:7px; margin-top:14px;">
+            <span style="flex:1; text-align:center; font-size:13px; font-weight:700; color:#0C0D10; background:#C2F046; padding:9px; border-radius:11px;">Вес</span>
+            <span style="flex:1; text-align:center; font-size:13px; font-weight:600; color:#8A9099; background:#16181C; border:1px solid #20242A; padding:9px; border-radius:11px;">Тоннаж</span>
+            <span style="flex:1; text-align:center; font-size:13px; font-weight:600; color:#8A9099; background:#16181C; border:1px solid #20242A; padding:9px; border-radius:11px;">1ПМ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 56px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Спарклайн в строке</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Каждое упражнение в списке несёт мини-график тренда и дельту (+8 кг зелёным). Видно прогресс, не открывая детали.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Честное «нужно ≥ 2»</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">При одной тренировке вместо «сломанного» графика — явная подпись. Сетка графика всегда от 0, а не от 14–18.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Три метрики сверху</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Текущий / рекорд / рост в цветах метрик. Крупные числа Oswald — главное считывается мгновенно.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Заливка под кривой</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Градиентная заливка и крупный маркер последней точки делают тренд «энергичным» и читаемым на тёмном фоне.</div></div>
+  </div>
+
+  <!-- ===== HISTORY ===== -->
+  <div style="max-width:1180px; margin:0 auto 18px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#fff; background:#15161A; padding:4px 11px; border-radius:8px;">04</span>
+      <span style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px;">История и детали тренировки</span>
+    </div>
+  </div>
+  <div style="max-width:1180px; margin:0 auto 22px; display:flex; flex-wrap:wrap; gap:40px; justify-content:center;">
+
+    <!-- LIGHT: history list -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">СВЕТЛАЯ · ИСТОРИЯ</div>
+      <div style="width:390px; height:844px; background:#F2F3F5; border-radius:44px; box-shadow:0 30px 60px -20px rgba(20,22,26,.35); overflow:hidden; position:relative; border:1px solid #E2E4E8;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600;"><span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span></div>
+        <div style="padding:6px 20px 0;">
+          <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:38px; line-height:1; margin:6px 0 16px;">История</h2>
+
+          <!-- summary strip -->
+          <div style="background:#15161A; border-radius:18px; padding:16px 18px; display:flex; justify-content:space-between; margin-bottom:18px; color:#fff;">
+            <div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:26px; line-height:1;">28</div><div style="font-size:11px; color:#9A9EA8; margin-top:2px;">тренировок</div></div>
+            <div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:26px; line-height:1; color:#C2F046;">31<span style="font-size:13px;"> т</span></div><div style="font-size:11px; color:#9A9EA8; margin-top:2px;">всего</div></div>
+            <div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:26px; line-height:1;">7</div><div style="font-size:11px; color:#9A9EA8; margin-top:2px;">PR</div></div>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:#6A6E78; letter-spacing:.05em; margin:0 4px 9px;">ИЮЛЬ</div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div style="background:#fff; border-radius:16px; padding:13px 14px; display:flex; align-items:center; gap:13px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+              <div style="width:46px; height:46px; border-radius:13px; background:#15161A; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;"><span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:18px; line-height:1;">14</span><span style="font-size:9px; color:#9A9EA8;">ПН</span></div>
+              <div style="flex:1;"><div style="font-weight:700; font-size:16px;">Плечи + Бицепс</div><div style="font-size:13px; color:#697077; margin-top:1px;">6 упр · 18 подходов · 45 мин</div></div>
+              <div style="text-align:right;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:20px;">1,2<span style="font-size:12px; color:#9AA0AA;"> т</span></div></div>
+            </div>
+            <div style="background:#fff; border-radius:16px; padding:13px 14px; display:flex; align-items:center; gap:13px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+              <div style="width:46px; height:46px; border-radius:13px; background:#15161A; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;"><span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:18px; line-height:1;">12</span><span style="font-size:9px; color:#9A9EA8;">СБ</span></div>
+              <div style="flex:1;"><div style="font-weight:700; font-size:16px;">Ноги</div><div style="font-size:13px; color:#697077; margin-top:1px;">5 упр · 20 подходов · 52 мин</div></div>
+              <div style="text-align:right;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:20px;">1,8<span style="font-size:12px; color:#9AA0AA;"> т</span></div></div>
+            </div>
+            <div style="background:#fff; border-radius:16px; padding:13px 14px; display:flex; align-items:center; gap:13px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+              <div style="width:46px; height:46px; border-radius:13px; background:#15161A; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;"><span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:18px; line-height:1;">10</span><span style="font-size:9px; color:#9A9EA8;">ЧТ</span></div>
+              <div style="flex:1;"><div style="font-weight:700; font-size:16px;">Спина + Трицепс</div><div style="font-size:13px; color:#697077; margin-top:1px;">7 упр · 21 подход · 48 мин</div></div>
+              <div style="text-align:right;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:20px;">1,5<span style="font-size:12px; color:#9AA0AA;"> т</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute; left:14px; right:14px; bottom:14px; height:64px; background:rgba(255,255,255,.86); backdrop-filter:blur(20px); border-radius:24px; display:flex; align-items:center; justify-content:space-around; box-shadow:0 8px 30px -8px rgba(20,22,26,.25); border:1px solid rgba(0,0,0,.04);">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀢗</span><span style="font-size:10px; font-weight:600;">Тренировка</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀐫</span><span style="font-size:10px; font-weight:600;">Планы</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀜮</span><span style="font-size:10px; font-weight:600;">Прогресс</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#15161A;"><span style="font-size:19px;">􀉟</span><span style="font-size:10px; font-weight:700;">История</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DARK: session detail -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">ТЁМНАЯ · ДЕТАЛИ</div>
+      <div style="width:390px; height:844px; background:#0A0B0D; border-radius:44px; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); overflow:hidden; position:relative; border:1px solid #1C1E22;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600; color:#fff;"><span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span></div>
+        <div style="padding:6px 20px 0;">
+          <div style="font-size:16px; color:#8A9099; font-weight:600; padding:8px 0 10px;">‹ История</div>
+          <div style="font-size:12px; font-weight:700; color:#7B8089; letter-spacing:.05em;">ПОНЕДЕЛЬНИК · 14 ИЮЛЯ</div>
+          <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px; line-height:1; margin:5px 0 14px; text-transform:uppercase; color:#fff;">Плечи + Бицепс</h2>
+
+          <div style="display:flex; gap:9px; margin-bottom:16px;">
+            <div style="flex:1; background:#16181C; border:1px solid #20242A; border-radius:15px; padding:12px;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:24px; color:#C2F046; line-height:1;">1,2<span style="font-size:12px; color:#7B8089;"> т</span></div><div style="font-size:11px; color:#7B8089; margin-top:3px;">тоннаж</div></div>
+            <div style="flex:1; background:#16181C; border:1px solid #20242A; border-radius:15px; padding:12px;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:24px; color:#fff; line-height:1;">18</div><div style="font-size:11px; color:#7B8089; margin-top:3px;">подходов</div></div>
+            <div style="flex:1; background:#16181C; border:1px solid #20242A; border-radius:15px; padding:12px;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:24px; color:#fff; line-height:1;">45<span style="font-size:12px; color:#7B8089;"> м</span></div><div style="font-size:11px; color:#7B8089; margin-top:3px;">время</div></div>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:#7B8089; letter-spacing:.05em; margin:0 4px 9px;">УПРАЖНЕНИЯ</div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div style="background:#16181C; border:1px solid #20242A; border-radius:16px; padding:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div style="font-weight:700; font-size:15px; color:#fff;">Жим гантелей сидя</div><div style="font-size:12px; font-weight:700; color:#0C0D10; background:#C2F046; padding:2px 8px; border-radius:6px;">PR</div></div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;"><span style="font-size:12px; color:#C8CDD4; background:#23262C; padding:4px 9px; border-radius:7px;">18×10</span><span style="font-size:12px; color:#C8CDD4; background:#23262C; padding:4px 9px; border-radius:7px;">18×9</span><span style="font-size:12px; color:#C8CDD4; background:#23262C; padding:4px 9px; border-radius:7px;">16×10</span></div>
+            </div>
+            <div style="background:#16181C; border:1px solid #20242A; border-radius:16px; padding:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div style="font-weight:700; font-size:15px; color:#fff;">Подъём штанги на бицепс</div></div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;"><span style="font-size:12px; color:#C8CDD4; background:#23262C; padding:4px 9px; border-radius:7px;">30×12</span><span style="font-size:12px; color:#C8CDD4; background:#23262C; padding:4px 9px; border-radius:7px;">30×10</span><span style="font-size:12px; color:#C8CDD4; background:#23262C; padding:4px 9px; border-radius:7px;">28×10</span></div>
+            </div>
+            <div style="background:#16181C; border:1px solid #20242A; border-radius:16px; padding:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div style="font-weight:700; font-size:15px; color:#fff;">Махи гантелями</div></div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;"><span style="font-size:12px; color:#C8CDD4; background:#23262C; padding:4px 9px; border-radius:7px;">10×15</span><span style="font-size:12px; color:#C8CDD4; background:#23262C; padding:4px 9px; border-radius:7px;">10×14</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 56px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Бейдж даты слева</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Число + день недели в тёмном квадрате — быстрый якорь для глаза. Дата больше не конкурирует с названием тренировки.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Тоннаж — главный справа</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Один доминирующий показатель (1,2 т) Oswald'ом справа; упражнения/подходы/время — вторичная строка.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Сводка месяца сверху</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Тёмная полоса с итогами (28 тренировок · 31 т · 7 PR) даёт контекст до прокрутки списка.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Подходы — чипами</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">В деталях подходы показаны компактными чипами «18×10», а PR помечен лаймом. Плотно, но читаемо.</div></div>
+  </div>
+
+  <!-- ===== PLANS + DAY EDITOR ===== -->
+  <div style="max-width:1180px; margin:0 auto 18px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#fff; background:#15161A; padding:4px 11px; border-radius:8px;">05</span>
+      <span style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px;">Планы и редактор дня</span>
+    </div>
+  </div>
+  <div style="max-width:1180px; margin:0 auto 22px; display:flex; flex-wrap:wrap; gap:40px; justify-content:center;">
+
+    <!-- LIGHT: plans -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">СВЕТЛАЯ · ПЛАНЫ</div>
+      <div style="width:390px; height:844px; background:#F2F3F5; border-radius:44px; box-shadow:0 30px 60px -20px rgba(20,22,26,.35); overflow:hidden; position:relative; border:1px solid #E2E4E8;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600;"><span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span></div>
+        <div style="padding:6px 20px 0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:6px 0 16px;">
+            <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:38px; line-height:1; margin:0;">Планы</h2>
+            <div style="width:36px; height:36px; border-radius:50%; background:#C2F046; color:#0C0D10; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:600;">+</div>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:#6A6E78; letter-spacing:.05em; margin:0 4px 9px;">АКТИВНЫЙ ПЛАН</div>
+          <div style="background:#15161A; border-radius:22px; padding:18px; color:#fff; margin-bottom:18px;">
+            <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:26px; text-transform:uppercase; line-height:1;">Сплит 4 дня</div>
+            <div style="font-size:13px; color:#9A9EA8; margin-top:5px;">Последняя тренировка — вчера</div>
+            <div style="display:flex; gap:22px; margin-top:16px;">
+              <div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:24px; color:#C2F046;">4</div><div style="font-size:11px; color:#9A9EA8;">дня</div></div>
+              <div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:24px;">27</div><div style="font-size:11px; color:#9A9EA8;">упражнений</div></div>
+              <div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:24px;">~48<span style="font-size:13px; color:#9A9EA8;">м</span></div><div style="font-size:11px; color:#9A9EA8;">сессия</div></div>
+            </div>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:#6A6E78; letter-spacing:.05em; margin:0 4px 9px;">ДРУГИЕ ПЛАНЫ</div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div style="background:#fff; border-radius:16px; padding:15px 16px; display:flex; align-items:center; gap:13px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+              <div style="width:4px; height:40px; border-radius:3px; background:#3B9BFF;"></div>
+              <div style="flex:1;"><div style="font-weight:700; font-size:16px;">Full body 3×</div><div style="font-size:13px; color:#697077; margin-top:1px;">3 дня · 18 упражнений</div></div>
+              <div style="color:#B6BAC2; font-size:20px;">›</div>
+            </div>
+            <div style="background:#fff; border-radius:16px; padding:15px 16px; display:flex; align-items:center; gap:13px; box-shadow:0 1px 3px rgba(20,22,26,.06);">
+              <div style="width:4px; height:40px; border-radius:3px; background:#FFB020;"></div>
+              <div style="flex:1;"><div style="font-weight:700; font-size:16px;">Жиросжигание</div><div style="font-size:13px; color:#697077; margin-top:1px;">5 дней · 22 упражнения</div></div>
+              <div style="color:#B6BAC2; font-size:20px;">›</div>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute; left:14px; right:14px; bottom:14px; height:64px; background:rgba(255,255,255,.86); backdrop-filter:blur(20px); border-radius:24px; display:flex; align-items:center; justify-content:space-around; box-shadow:0 8px 30px -8px rgba(20,22,26,.25); border:1px solid rgba(0,0,0,.04);">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀢗</span><span style="font-size:10px; font-weight:600;">Тренировка</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#15161A;"><span style="font-size:19px;">􀐫</span><span style="font-size:10px; font-weight:700;">Планы</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀜮</span><span style="font-size:10px; font-weight:600;">Прогресс</span></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3px; color:#A0A4AC;"><span style="font-size:19px;">􀉟</span><span style="font-size:10px; font-weight:600;">История</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DARK: day editor -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">ТЁМНАЯ · РЕДАКТОР ДНЯ</div>
+      <div style="width:390px; height:844px; background:#0A0B0D; border-radius:44px; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); overflow:hidden; position:relative; border:1px solid #1C1E22;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600; color:#fff;"><span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 20px 6px;">
+          <span style="font-size:16px; color:#8A9099; font-weight:600;">‹ Сплит 4 дня</span>
+          <span style="font-size:15px; font-weight:700; color:#C2F046;">Готово</span>
+        </div>
+        <div style="padding:6px 20px 0;">
+          <div style="font-size:12px; font-weight:700; color:#7B8089; letter-spacing:.05em; margin:6px 2px 4px;">ДЕНЬ 1</div>
+          <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px; line-height:1; margin:0 0 6px; text-transform:uppercase; color:#fff;">Плечи + Бицепс</h2>
+          <div style="display:flex; gap:6px; margin-bottom:18px;"><span style="font-size:12px; font-weight:700; color:#0C0D10; background:#C2F046; padding:4px 10px; border-radius:7px;">Плечи</span><span style="font-size:12px; font-weight:700; color:#0C0D10; background:#FFB020; padding:4px 10px; border-radius:7px;">Бицепс</span></div>
+
+          <div style="font-size:12px; font-weight:700; color:#7B8089; letter-spacing:.05em; margin:0 2px 9px;">УПРАЖНЕНИЯ · 6</div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div style="background:#16181C; border:1px solid #20242A; border-radius:16px; padding:14px; display:flex; align-items:center; gap:12px;">
+              <span style="color:#4A4E56; font-size:18px;">≡</span>
+              <div style="flex:1;"><div style="font-weight:700; font-size:15px; color:#fff;">Жим гантелей сидя</div><div style="font-size:13px; color:#8A9099; margin-top:2px;">4 × 8–10</div></div>
+              <div style="text-align:right;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:20px; color:#fff; line-height:1;">18<span style="font-size:12px; color:#7B8089;"> кг</span></div></div>
+            </div>
+            <div style="background:#16181C; border:1px solid #20242A; border-radius:16px; padding:14px; display:flex; align-items:center; gap:12px;">
+              <span style="color:#4A4E56; font-size:18px;">≡</span>
+              <div style="flex:1;"><div style="font-weight:700; font-size:15px; color:#fff;">Подъём штанги на бицепс</div><div style="font-size:13px; color:#8A9099; margin-top:2px;">4 × 10–12</div></div>
+              <div style="text-align:right;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:20px; color:#fff; line-height:1;">30<span style="font-size:12px; color:#7B8089;"> кг</span></div></div>
+            </div>
+            <div style="background:#16181C; border:1px solid #20242A; border-radius:16px; padding:14px; display:flex; align-items:center; gap:12px;">
+              <span style="color:#4A4E56; font-size:18px;">≡</span>
+              <div style="flex:1;"><div style="font-weight:700; font-size:15px; color:#fff;">Махи гантелями в стороны</div><div style="font-size:13px; color:#8A9099; margin-top:2px;">3 × 15</div></div>
+              <div style="text-align:right;"><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:20px; color:#fff; line-height:1;">10<span style="font-size:12px; color:#7B8089;"> кг</span></div></div>
+            </div>
+          </div>
+          <div style="margin-top:12px; border:1.5px dashed #2D3036; border-radius:16px; padding:14px; text-align:center; color:#C2F046; font-weight:700; font-size:15px;">+ Добавить упражнение</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 56px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Hero активного плана</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Тёмная карточка с метриками (4 дня · 27 упр · ~48 м) вместо одинокой строки. Сразу понятно, что сейчас в работе.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Вес — основным цветом</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">«18 кг» Oswald'ом справа в единой колонке-решётке, схема «4×8–10» — вторичной. Больше не теряется серым.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Группа мышц — чип</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Цветные чипы «Плечи / Бицепс» вместо случайной пастельной заливки карточки. Цвет несёт смысл.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Drag-хэндлы и пустой стейт</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Явные ручки переноса (≡) и пунктирная кнопка добавления. FAB «+» для нового плана в шапке.</div></div>
+  </div>
+
+  <!-- ===== EXERCISE EDITOR + GOALS ===== -->
+  <div style="max-width:1180px; margin:0 auto 18px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#fff; background:#15161A; padding:4px 11px; border-radius:8px;">06</span>
+      <span style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px;">Редактор упражнения и цели</span>
+    </div>
+  </div>
+  <div style="max-width:1180px; margin:0 auto 22px; display:flex; flex-wrap:wrap; gap:40px; justify-content:center;">
+
+    <!-- LIGHT: exercise editor -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">СВЕТЛАЯ · УПРАЖНЕНИЕ</div>
+      <div style="width:390px; height:844px; background:#F2F3F5; border-radius:44px; box-shadow:0 30px 60px -20px rgba(20,22,26,.35); overflow:hidden; position:relative; border:1px solid #E2E4E8;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 28px 4px; font-size:14px; font-weight:600;"><span>9:41</span><span style="letter-spacing:2px;">􀙇 􀛨 􀛪</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 20px 6px;"><span style="font-size:16px; color:#697077; font-weight:600;">Отмена</span><span style="font-size:15px; font-weight:700; color:#0C0D10; background:#C2F046; padding:7px 14px; border-radius:11px;">Сохранить</span></div>
+        <div style="padding:10px 20px 0;">
+          <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:28px; line-height:1; margin:0 0 18px; text-transform:uppercase;">Новое упражнение</h2>
+
+          <div style="font-size:12px; font-weight:700; color:#6A6E78; letter-spacing:.05em; margin:0 2px 8px;">НАЗВАНИЕ</div>
+          <div style="background:#fff; border-radius:14px; padding:15px 16px; font-size:16px; font-weight:600; margin-bottom:18px; box-shadow:0 1px 3px rgba(20,22,26,.06);">Жим гантелей сидя</div>
+
+          <div style="font-size:12px; font-weight:700; color:#6A6E78; letter-spacing:.05em; margin:0 2px 8px;">ГРУППА МЫШЦ</div>
+          <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:18px;">
+            <span style="font-size:13px; font-weight:700; color:#0C0D10; background:#C2F046; padding:8px 13px; border-radius:100px;">Плечи</span>
+            <span style="font-size:13px; font-weight:600; color:#697077; background:#fff; padding:8px 13px; border-radius:100px; box-shadow:0 1px 3px rgba(20,22,26,.06);">Грудь</span>
+            <span style="font-size:13px; font-weight:600; color:#697077; background:#fff; padding:8px 13px; border-radius:100px; box-shadow:0 1px 3px rgba(20,22,26,.06);">Спина</span>
+            <span style="font-size:13px; font-weight:600; color:#697077; background:#fff; padding:8px 13px; border-radius:100px; box-shadow:0 1px 3px rgba(20,22,26,.06);">Ноги</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:#6A6E78; letter-spacing:.05em; margin:0 2px 8px;">СХЕМА ПОДХОДОВ</div>
+          <div style="display:flex; gap:7px; background:#E4E6EA; padding:4px; border-radius:13px; margin-bottom:14px;">
+            <span style="flex:1; text-align:center; font-size:14px; font-weight:700; color:#0C0D10; background:#fff; padding:9px; border-radius:10px; box-shadow:0 1px 2px rgba(20,22,26,.1);">Диапазон</span>
+            <span style="flex:1; text-align:center; font-size:14px; font-weight:600; color:#697077; padding:9px;">Фикс</span>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <div style="flex:1; background:#fff; border-radius:14px; padding:13px; text-align:center; box-shadow:0 1px 3px rgba(20,22,26,.06);"><div style="font-size:11px; font-weight:700; color:#8A8E98;">ПОДХОДЫ</div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px; line-height:1; margin-top:3px;">4</div></div>
+            <div style="flex:1; background:#fff; border-radius:14px; padding:13px; text-align:center; box-shadow:0 1px 3px rgba(20,22,26,.06);"><div style="font-size:11px; font-weight:700; color:#8A8E98;">ПОВТОРЫ</div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px; line-height:1; margin-top:3px;">8–10</div></div>
+            <div style="flex:1; background:#fff; border-radius:14px; padding:13px; text-align:center; box-shadow:0 1px 3px rgba(20,22,26,.06);"><div style="font-size:11px; font-weight:700; color:#8A8E98;">ВЕС, КГ</div><div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px; line-height:1; margin-top:3px;">18</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DARK: goals -->
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">ТЁМНАЯ · ЦЕЛИ (ШТОРКА)</div>
+      <div style="width:390px; height:844px; background:#0A0B0D; border-radius:44px; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); overflow:hidden; position:relative; border:1px solid #1C1E22;">
+        <!-- dimmed backdrop hint -->
+        <div style="height:120px; background:linear-gradient(#16181C,#0A0B0D); opacity:.5;"></div>
+        <!-- sheet -->
+        <div style="position:absolute; left:0; right:0; bottom:0; top:120px; background:#16181C; border-radius:28px 28px 0 0; border:1px solid #20242A; border-bottom:none; padding:14px 22px 0;">
+          <div style="width:38px; height:5px; border-radius:3px; background:#3A3D45; margin:2px auto 16px;"></div>
+          <h2 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:28px; line-height:1; margin:0 0 4px; text-transform:uppercase; color:#fff;">Недельные цели</h2>
+          <div style="font-size:13px; color:#8A9099; margin-bottom:18px;">Влияют на прогресс-бары на главной</div>
+
+          <!-- preview bars -->
+          <div style="display:flex; gap:10px; margin-bottom:20px;">
+            <div style="flex:1; text-align:center;"><div style="height:6px; border-radius:3px; background:#23262C;"><div style="width:75%; height:100%; border-radius:3px; background:#C2F046;"></div></div><div style="font-size:11px; color:#7B8089; margin-top:6px;">Тренировки</div></div>
+            <div style="flex:1; text-align:center;"><div style="height:6px; border-radius:3px; background:#23262C;"><div style="width:70%; height:100%; border-radius:3px; background:#27E0E6;"></div></div><div style="font-size:11px; color:#7B8089; margin-top:6px;">Подходы</div></div>
+            <div style="flex:1; text-align:center;"><div style="height:6px; border-radius:3px; background:#23262C;"><div style="width:62%; height:100%; border-radius:3px; background:#FFB020;"></div></div><div style="font-size:11px; color:#7B8089; margin-top:6px;">Тоннаж</div></div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:11px;">
+            <div style="background:#0E0F12; border:1px solid #20242A; border-radius:16px; padding:15px 16px; display:flex; align-items:center; gap:13px;">
+              <div style="width:38px; height:38px; border-radius:11px; background:rgba(194,240,70,.14); color:#C2F046; display:flex; align-items:center; justify-content:center; font-size:18px;">􀐫</div>
+              <div style="flex:1; font-weight:700; font-size:15px; color:#fff;">Тренировок в неделю</div>
+              <div style="display:flex; align-items:center; gap:14px;"><span style="width:30px; height:30px; border-radius:9px; background:#23262C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">−</span><span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:22px; color:#fff; min-width:22px; text-align:center;">4</span><span style="width:30px; height:30px; border-radius:9px; background:#23262C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">+</span></div>
+            </div>
+            <div style="background:#0E0F12; border:1px solid #20242A; border-radius:16px; padding:15px 16px; display:flex; align-items:center; gap:13px;">
+              <div style="width:38px; height:38px; border-radius:11px; background:rgba(39,224,230,.14); color:#27E0E6; display:flex; align-items:center; justify-content:center; font-size:18px;">􀎚</div>
+              <div style="flex:1; font-weight:700; font-size:15px; color:#fff;">Подходов в неделю</div>
+              <div style="display:flex; align-items:center; gap:14px;"><span style="width:30px; height:30px; border-radius:9px; background:#23262C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">−</span><span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:22px; color:#fff; min-width:30px; text-align:center;">60</span><span style="width:30px; height:30px; border-radius:9px; background:#23262C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">+</span></div>
+            </div>
+            <div style="background:#0E0F12; border:1px solid #20242A; border-radius:16px; padding:15px 16px; display:flex; align-items:center; gap:13px;">
+              <div style="width:38px; height:38px; border-radius:11px; background:rgba(255,176,32,.14); color:#FFB020; display:flex; align-items:center; justify-content:center; font-size:18px;">􀋥</div>
+              <div style="flex:1; font-weight:700; font-size:15px; color:#fff;">Тоннаж, тонн</div>
+              <div style="display:flex; align-items:center; gap:14px;"><span style="width:30px; height:30px; border-radius:9px; background:#23262C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">−</span><span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:22px; color:#fff; min-width:22px; text-align:center;">8</span><span style="width:30px; height:30px; border-radius:9px; background:#23262C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px;">+</span></div>
+            </div>
+          </div>
+          <div style="background:#C2F046; color:#0C0D10; font-weight:700; font-size:16px; text-align:center; padding:15px; border-radius:15px; margin-top:18px;">Сохранить цели</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 30px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Сегмент вместо степперов</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">«Диапазон / Фикс» сегмент-контрол и крупные поля 30pt. Ввод повторов клавиатурой быстрее ±1-степпера.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Исправлен tofu-глиф</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Плейсхолдеры и иконки — из SF Symbols, без «⍰». Цвет иконки = метрика, единый стиль во всей шторке.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Предпросмотр баров в целях</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Сверху шторки — те же бары, что на главной. Видно, как цель влияет на прогресс, ещё до сохранения.</div></div>
+    <div style="background:#fff; border-radius:14px; padding:15px 16px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">«8 т» больше не красное</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Значения цели — нейтральные белые числа Oswald; цвет несёт только иконка метрики. Ничто не выглядит ошибкой.</div></div>
+  </div>
+
+  <!-- ========================= PART 3 — SWIFTUI CODE ========================= -->
+  <div style="max-width:1180px; margin:64px auto 30px;">
+    <div style="display:flex; align-items:baseline; gap:14px; border-top:2px solid #15161A; padding-top:18px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px;">Часть 3</span>
+      <span style="font-size:19px; color:#3A3D45;">SwiftUI-код — главный экран</span>
+    </div>
+    <p style="font-size:15px; color:#5C616B; max-width:820px; margin:10px 0 0;">Готовые файлы под ваш проект — используют существующие <code>Color.fitGreen</code>, <code>WeeklyStats</code>, <code>GoalKey</code>, <code>Format</code>, <code>CategoryIcon</code>, модели SwiftData. Ничего в <code>Theme.swift</code> и <code>FitnessComponents.swift</code> менять не нужно: новые компоненты добавляются отдельным файлом. Реализует мокап #01.</p>
+  </div>
+
+  <!-- file list -->
+  <div style="max-width:1180px; margin:0 auto 22px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#8A8E98; letter-spacing:.04em;">НОВЫЙ ФАЙЛ</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:14px; font-weight:700; margin:6px 0 6px;">Support/EnergyComponents.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">WeekStrip, MetricBar и расчёт тренировочных дней недели.</div>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#8A8E98; letter-spacing:.04em;">НОВЫЙ ФАЙЛ</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:14px; font-weight:700; margin:6px 0 6px;">Features/Workout/WeeklyVolumeCard.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">Hero-карточка недели: тоннаж 60pt, лента, два энергобара. Заменяет кольца.</div>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#C2780A; letter-spacing:.04em;">ЗАМЕНА</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:14px; font-weight:700; margin:6px 0 6px;">Features/Workout/StartWorkoutView.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">Drop-in: тот же API и actions, новый layout карточки и строк дней.</div>
+    </div>
+  </div>
+
+  <!-- integration steps -->
+  <div style="max-width:1180px; margin:0 auto 22px; background:#15161A; border-radius:18px; padding:22px 24px;">
+    <div style="font-family:'Oswald',sans-serif; font-weight:600; font-size:16px; letter-spacing:.04em; color:#C2F046; margin-bottom:12px;">ИНТЕГРАЦИЯ — 3 ШАГА</div>
+    <div style="display:flex; flex-direction:column; gap:9px; color:#E4E6EA; font-size:14.5px; line-height:1.5;">
+      <div><span style="color:#C2F046; font-weight:700;">1.</span> Добавьте <code style="color:#C2F046;">EnergyComponents.swift</code> в <code>Support/</code> и <code style="color:#C2F046;">WeeklyVolumeCard.swift</code> в <code>Features/Workout/</code>.</div>
+      <div><span style="color:#C2F046; font-weight:700;">2.</span> Замените содержимое <code style="color:#C2F046;">StartWorkoutView.swift</code> на новую версию. Сигнатура, <code>@Query</code>, <code>start(day:in:)</code> и навигация не изменились.</div>
+      <div><span style="color:#C2F046; font-weight:700;">3.</span> Соберите. Кольца больше не нужны на главном, но <code>ActivityRing.swift</code> можно оставить — он переиспользуется в других местах.</div>
+    </div>
+    <div style="font-size:13px; color:#9A9EA8; margin-top:14px; line-height:1.5; border-top:1px solid #2A2D33; padding-top:12px;">Зависимости — только то, что уже есть в проекте. <code style="color:#C2F046;">deltaPercent</code> считает прирост к прошлой неделе напрямую из сессий (через <code>LoggedSet.done / weight / reps</code>), без новых init у <code>WeeklyStats</code>.</div>
+  </div>
+
+  <!-- code: EnergyComponents (key parts) -->
+  <div style="max-width:1180px; margin:0 auto 16px;">
+    <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13px; font-weight:700; color:#15161A; background:#E4E6EA; display:inline-block; padding:6px 12px; border-radius:8px 8px 0 0;">Support/EnergyComponents.swift — WeekStrip + MetricBar</div>
+    <pre style="margin:0; background:#15161A; color:#E4E6EA; border-radius:0 12px 12px 12px; padding:20px; overflow-x:auto; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:12.5px; line-height:1.62;"><span style="color:#6A6E78;">// 7-дневная лента: лайм-столбик = тренировка, сегодня без неё = пунктир</span>
+<span style="color:#FF7AB2;">struct</span> <span style="color:#9AE86C;">WeekStrip</span>: <span style="color:#9AE86C;">View</span> {
+    <span style="color:#FF7AB2;">let</span> trainedDays: <span style="color:#9AE86C;">Set</span>&lt;<span style="color:#9AE86C;">Int</span>&gt;   <span style="color:#6A6E78;">// 0 = Пн … 6 = Вс</span>
+    <span style="color:#FF7AB2;">let</span> todayIndex: <span style="color:#9AE86C;">Int</span>
+    <span style="color:#FF7AB2;">var</span> accent: <span style="color:#9AE86C;">Color</span> = .<span style="color:#7FD6FF;">fitGreen</span>
+
+    <span style="color:#FF7AB2;">var</span> body: <span style="color:#FF7AB2;">some</span> <span style="color:#9AE86C;">View</span> {
+        <span style="color:#9AE86C;">HStack</span>(spacing: <span style="color:#C2F046;">7</span>) {
+            <span style="color:#9AE86C;">ForEach</span>(<span style="color:#C2F046;">0</span>..&lt;<span style="color:#C2F046;">7</span>, id: \.<span style="color:#7FD6FF;">self</span>) { i <span style="color:#FF7AB2;">in</span>
+                <span style="color:#9AE86C;">VStack</span>(spacing: <span style="color:#C2F046;">6</span>) {
+                    <span style="color:#9AE86C;">RoundedRectangle</span>(cornerRadius: <span style="color:#C2F046;">7</span>, style: .<span style="color:#7FD6FF;">continuous</span>)
+                        .<span style="color:#7FD6FF;">fill</span>(trainedDays.<span style="color:#7FD6FF;">contains</span>(i) ? <span style="color:#9AE86C;">AnyShapeStyle</span>(accent)
+                                                       : <span style="color:#9AE86C;">AnyShapeStyle</span>(.<span style="color:#7FD6FF;">white</span>.<span style="color:#7FD6FF;">opacity</span>(<span style="color:#C2F046;">0.10</span>)))
+                        .<span style="color:#7FD6FF;">frame</span>(height: <span style="color:#C2F046;">30</span>)
+                        .<span style="color:#7FD6FF;">overlay</span> { <span style="color:#6A6E78;">/* пунктир для сегодняшнего пустого дня */</span> }
+                    <span style="color:#9AE86C;">Text</span>(labels[i]).<span style="color:#7FD6FF;">font</span>(.<span style="color:#7FD6FF;">caption2</span>)
+                }
+                .<span style="color:#7FD6FF;">frame</span>(maxWidth: .<span style="color:#7FD6FF;">infinity</span>)
+            }
+        }
+    }
+}
+
+<span style="color:#6A6E78;">// Энергобар: «значение / цель» + тонкая цветная полоса прогресса</span>
+<span style="color:#FF7AB2;">struct</span> <span style="color:#9AE86C;">MetricBar</span>: <span style="color:#9AE86C;">View</span> {
+    <span style="color:#FF7AB2;">let</span> title, value, goal: <span style="color:#9AE86C;">String</span>
+    <span style="color:#FF7AB2;">let</span> progress: <span style="color:#9AE86C;">Double</span>          <span style="color:#6A6E78;">// 0…1</span>
+    <span style="color:#FF7AB2;">var</span> color: <span style="color:#9AE86C;">Color</span> = .<span style="color:#7FD6FF;">fitGreen</span>
+    <span style="color:#6A6E78;">// VStack: HStack(title · value goal) над Capsule-треком с заливкой по progress</span>
+}</pre>
+  </div>
+
+  <!-- code: WeeklyVolumeCard (body) -->
+  <div style="max-width:1180px; margin:0 auto 16px;">
+    <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13px; font-weight:700; color:#15161A; background:#E4E6EA; display:inline-block; padding:6px 12px; border-radius:8px 8px 0 0;">Features/Workout/WeeklyVolumeCard.swift — body</div>
+    <pre style="margin:0; background:#15161A; color:#E4E6EA; border-radius:0 12px 12px 12px; padding:20px; overflow-x:auto; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:12.5px; line-height:1.62;"><span style="color:#9AE86C;">VStack</span>(alignment: .<span style="color:#7FD6FF;">leading</span>, spacing: <span style="color:#C2F046;">18</span>) {
+    <span style="color:#6A6E78;">// заголовок + дельта к прошлой неделе</span>
+    <span style="color:#9AE86C;">HStack</span> {
+        <span style="color:#9AE86C;">Text</span>(<span style="color:#C2F046;">"ОБЪЁМ ЗА НЕДЕЛЮ"</span>).<span style="color:#7FD6FF;">font</span>(.<span style="color:#7FD6FF;">caption</span>.<span style="color:#7FD6FF;">weight</span>(.<span style="color:#7FD6FF;">semibold</span>))
+            .<span style="color:#7FD6FF;">foregroundStyle</span>(.<span style="color:#7FD6FF;">white</span>.<span style="color:#7FD6FF;">opacity</span>(<span style="color:#C2F046;">0.55</span>))
+        <span style="color:#9AE86C;">Spacer</span>()
+        <span style="color:#FF7AB2;">if let</span> delta = deltaPercent {
+            <span style="color:#9AE86C;">Text</span>(<span style="color:#C2F046;">"+\(delta)% к прошлой"</span>)
+                .<span style="color:#7FD6FF;">foregroundStyle</span>(.<span style="color:#7FD6FF;">fitGreen</span>)
+        }
+    }
+    <span style="color:#6A6E78;">// HERO: тоннаж 60pt, rounded heavy</span>
+    <span style="color:#9AE86C;">HStack</span>(alignment: .<span style="color:#7FD6FF;">firstTextBaseline</span>, spacing: <span style="color:#C2F046;">6</span>) {
+        <span style="color:#9AE86C;">Text</span>(<span style="color:#9AE86C;">Format</span>.<span style="color:#7FD6FF;">volume</span>(stats.volume))
+            .<span style="color:#7FD6FF;">font</span>(.<span style="color:#7FD6FF;">system</span>(size: <span style="color:#C2F046;">60</span>, weight: .<span style="color:#7FD6FF;">heavy</span>, design: .<span style="color:#7FD6FF;">rounded</span>))
+            .<span style="color:#7FD6FF;">foregroundStyle</span>(.<span style="color:#7FD6FF;">white</span>).<span style="color:#7FD6FF;">monospacedDigit</span>()
+            .<span style="color:#7FD6FF;">contentTransition</span>(.<span style="color:#7FD6FF;">numericText</span>())
+        <span style="color:#9AE86C;">Text</span>(<span style="color:#C2F046;">"тоннаж"</span>).<span style="color:#7FD6FF;">foregroundStyle</span>(.<span style="color:#7FD6FF;">white</span>.<span style="color:#7FD6FF;">opacity</span>(<span style="color:#C2F046;">0.55</span>))
+    }
+
+    <span style="color:#9AE86C;">WeekStrip</span>(trainedDays: trainedDays, todayIndex: todayIndex)
+
+    <span style="color:#9AE86C;">HStack</span>(spacing: <span style="color:#C2F046;">18</span>) {
+        <span style="color:#9AE86C;">MetricBar</span>(title: <span style="color:#C2F046;">"Тренировки"</span>, value: <span style="color:#C2F046;">"\(stats.workouts)"</span>,
+                  goal: <span style="color:#C2F046;">"/\(goalWorkouts)"</span>, progress: …, color: .<span style="color:#7FD6FF;">fitGreen</span>)
+        <span style="color:#9AE86C;">MetricBar</span>(title: <span style="color:#C2F046;">"Подходы"</span>, value: <span style="color:#C2F046;">"\(stats.sets)"</span>,
+                  goal: <span style="color:#C2F046;">"/\(goalSets)"</span>, progress: …, color: .<span style="color:#7FD6FF;">fitCyan</span>)
+    }
+}
+.<span style="color:#7FD6FF;">padding</span>(<span style="color:#C2F046;">20</span>)
+.<span style="color:#7FD6FF;">background</span>(<span style="color:#9AE86C;">WeeklyVolumeCard</span>.heroBackground, in: .<span style="color:#7FD6FF;">rect</span>(cornerRadius: <span style="color:#C2F046;">26</span>))</pre>
+  </div>
+
+  <!-- code: StartWorkoutView day row -->
+  <div style="max-width:1180px; margin:0 auto 30px;">
+    <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13px; font-weight:700; color:#15161A; background:#E4E6EA; display:inline-block; padding:6px 12px; border-radius:8px 8px 0 0;">StartWorkoutView.swift — строка дня (полоса + CTA)</div>
+    <pre style="margin:0; background:#15161A; color:#E4E6EA; border-radius:0 12px 12px 12px; padding:20px; overflow-x:auto; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:12.5px; line-height:1.62;"><span style="color:#9AE86C;">HStack</span>(spacing: <span style="color:#C2F046;">14</span>) {
+    <span style="color:#6A6E78;">// цветная полоса группы мышц (4px) вместо пастельной заливки</span>
+    <span style="color:#9AE86C;">RoundedRectangle</span>(cornerRadius: <span style="color:#C2F046;">3</span>).<span style="color:#7FD6FF;">fill</span>(color).<span style="color:#7FD6FF;">frame</span>(width: <span style="color:#C2F046;">4</span>, height: <span style="color:#C2F046;">46</span>)
+
+    <span style="color:#9AE86C;">VStack</span>(alignment: .<span style="color:#7FD6FF;">leading</span>, spacing: <span style="color:#C2F046;">3</span>) {
+        <span style="color:#9AE86C;">Text</span>(day.name).<span style="color:#7FD6FF;">font</span>(.<span style="color:#7FD6FF;">headline</span>.<span style="color:#7FD6FF;">weight</span>(.<span style="color:#7FD6FF;">bold</span>))
+        <span style="color:#9AE86C;">Text</span>(day.subtitle).<span style="color:#7FD6FF;">font</span>(.<span style="color:#7FD6FF;">subheadline</span>).<span style="color:#7FD6FF;">foregroundStyle</span>(.<span style="color:#7FD6FF;">secondary</span>)
+    }
+    <span style="color:#9AE86C;">Spacer</span>(minLength: <span style="color:#C2F046;">8</span>)
+
+    <span style="color:#FF7AB2;">if</span> isNext {  <span style="color:#6A6E78;">// первый день активного плана — заметный CTA</span>
+        <span style="color:#9AE86C;">Text</span>(<span style="color:#C2F046;">"Начать"</span>).<span style="color:#7FD6FF;">foregroundStyle</span>(.<span style="color:#7FD6FF;">black</span>)
+            .<span style="color:#7FD6FF;">padding</span>(.<span style="color:#7FD6FF;">horizontal</span>, <span style="color:#C2F046;">18</span>).<span style="color:#7FD6FF;">padding</span>(.<span style="color:#7FD6FF;">vertical</span>, <span style="color:#C2F046;">11</span>)
+            .<span style="color:#7FD6FF;">background</span>(<span style="color:#9AE86C;">Color</span>.<span style="color:#7FD6FF;">fitGreen</span>, in: .<span style="color:#7FD6FF;">rect</span>(cornerRadius: <span style="color:#C2F046;">13</span>))
+    } <span style="color:#FF7AB2;">else</span> {
+        <span style="color:#9AE86C;">Image</span>(systemName: <span style="color:#C2F046;">"chevron.right"</span>).<span style="color:#7FD6FF;">foregroundStyle</span>(.<span style="color:#7FD6FF;">tertiary</span>)
+    }
+}
+.<span style="color:#7FD6FF;">padding</span>(<span style="color:#C2F046;">16</span>)
+.<span style="color:#7FD6FF;">background</span>(<span style="color:#9AE86C;">Color</span>(.<span style="color:#7FD6FF;">secondarySystemGroupedBackground</span>), in: .<span style="color:#7FD6FF;">rect</span>(cornerRadius: <span style="color:#C2F046;">18</span>))</pre>
+  </div>
+
+  <!-- ===== PART 3B — ACTIVE SESSION CODE ===== -->
+  <div style="max-width:1180px; margin:48px auto 22px;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#fff; background:#15161A; padding:4px 11px; border-radius:8px;">02</span>
+      <span style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px;">SwiftUI-код — Активная сессия</span>
+    </div>
+    <p style="font-size:15px; color:#5C616B; max-width:820px;">Реализует мокап #02: пагинация по упражнениям + input-hero вместо плоского <code>List</code>. Модель, таймер отдыха, Live Activity, <code>finish/discard</code> и расчёт рекордов сохранены без изменений — переписан только layout.</p>
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 22px; display:grid; grid-template-columns:repeat(2,1fr); gap:14px;">
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#8A8E98; letter-spacing:.04em;">НОВЫЙ ФАЙЛ</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:14px; font-weight:700; margin:6px 0 6px;">Features/Workout/SessionInputComponents.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">WeightTile, RepsTile (крупный ввод + степперы 44pt), RestTimerCard с кольцом, LoggedSetRow с PR-бейджем.</div>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#C2780A; letter-spacing:.04em;">ЗАМЕНА</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:14px; font-weight:700; margin:6px 0 6px;">Features/Workout/ActiveSessionView.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">Тот же <code>@Bindable session</code>, те же actions и Live Activity. <code>SetLogRow.swift</code> на этом экране больше не используется (можно оставить).</div>
+    </div>
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 22px; background:#15161A; border-radius:18px; padding:22px 24px;">
+    <div style="font-family:'Oswald',sans-serif; font-weight:600; font-size:16px; letter-spacing:.04em; color:#C2F046; margin-bottom:12px;">ЧТО ИЗМЕНИЛОСЬ В UX</div>
+    <div style="display:flex; flex-direction:column; gap:9px; color:#E4E6EA; font-size:14.5px; line-height:1.5;">
+      <div><span style="color:#C2F046; font-weight:700;">·</span> Одно упражнение на экран (свайп между ними) — фокус на текущем подходе, числа крупные 44pt.</div>
+      <div><span style="color:#C2F046; font-weight:700;">·</span> Драфт веса/повторов подставляется из прошлого подхода; «Записать подход» добавляет <code>done=true</code> и запускает отдых.</div>
+      <div><span style="color:#C2F046; font-weight:700;">·</span> При весе ≥ рекорда кнопка превращается в «Записать — новый рекорд!» с трофеем.</div>
+      <div><span style="color:#C2F046; font-weight:700;">·</span> Отдых — отдельная карточка с кольцом обратного отсчёта, не теряется среди строк.</div>
+    </div>
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 16px;">
+    <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13px; font-weight:700; color:#15161A; background:#E4E6EA; display:inline-block; padding:6px 12px; border-radius:8px 8px 0 0;">ActiveSessionView.swift — каркас тела</div>
+    <pre style="margin:0; background:#15161A; color:#E4E6EA; border-radius:0 12px 12px 12px; padding:20px; overflow-x:auto; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:12.5px; line-height:1.62;"><span style="color:#9AE86C;">VStack</span>(spacing: <span style="color:#C2F046;">0</span>) {
+    progressHeader                          <span style="color:#6A6E78;">// «упражнение N из M» + точки</span>
+
+    <span style="color:#9AE86C;">TabView</span>(selection: $page) {           <span style="color:#6A6E78;">// свайп между упражнениями</span>
+        <span style="color:#9AE86C;">ForEach</span>(...) { index, exercise <span style="color:#FF7AB2;">in</span>
+            exercisePage(exercise, index: index).<span style="color:#7FD6FF;">tag</span>(index)
+        }
+    }
+    .<span style="color:#7FD6FF;">tabViewStyle</span>(.<span style="color:#7FD6FF;">page</span>(indexDisplayMode: .<span style="color:#7FD6FF;">never</span>))
+}
+.<span style="color:#7FD6FF;">safeAreaInset</span>(edge: .<span style="color:#7FD6FF;">bottom</span>) {        <span style="color:#6A6E78;">// карточка отдыха + кнопка финиша</span>
+    <span style="color:#FF7AB2;">if let</span> end = restEndDate {
+        <span style="color:#9AE86C;">RestTimerCardLive</span>(end: end, total: restTotal,
+                          onAdd: { adjustRest(by: <span style="color:#C2F046;">15</span>) }, onSkip: { stopRest() })
+    }
+    finishBar
+}
+.<span style="color:#7FD6FF;">onAppear</span> { startActivity(); syncDraft() }   <span style="color:#6A6E78;">// Live Activity сохранена</span></pre>
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 30px;">
+    <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13px; font-weight:700; color:#15161A; background:#E4E6EA; display:inline-block; padding:6px 12px; border-radius:8px 8px 0 0;">input-hero + запись подхода</div>
+    <pre style="margin:0; background:#15161A; color:#E4E6EA; border-radius:0 12px 12px 12px; padding:20px; overflow-x:auto; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:12.5px; line-height:1.62;"><span style="color:#9AE86C;">VStack</span>(spacing: <span style="color:#C2F046;">16</span>) {                       <span style="color:#6A6E78;">// near-black hero-карточка</span>
+    <span style="color:#9AE86C;">HStack</span> { <span style="color:#9AE86C;">Text</span>(exercise.exerciseName); <span style="color:#9AE86C;">Spacer</span>(); <span style="color:#9AE86C;">Text</span>(<span style="color:#C2F046;">"Подход \(nextNumber)"</span>) }
+
+    <span style="color:#9AE86C;">HStack</span>(spacing: <span style="color:#C2F046;">12</span>) {
+        <span style="color:#9AE86C;">WeightTile</span>(weight: $draftWeight)     <span style="color:#6A6E78;">// 44pt число, шаг 2.5</span>
+        <span style="color:#9AE86C;">RepsTile</span>(reps: $draftReps)            <span style="color:#6A6E78;">// 44pt число, шаг 1</span>
+    }
+
+    <span style="color:#9AE86C;">Button</span> { logSet(into: exercise) } label: {
+        <span style="color:#9AE86C;">Label</span>(isRecord ? <span style="color:#C2F046;">"Записать — новый рекорд!"</span> : <span style="color:#C2F046;">"Записать подход"</span>,
+              systemImage: isRecord ? <span style="color:#C2F046;">"trophy.fill"</span> : <span style="color:#C2F046;">"checkmark"</span>)
+            .<span style="color:#7FD6FF;">foregroundStyle</span>(.<span style="color:#7FD6FF;">black</span>)
+            .<span style="color:#7FD6FF;">background</span>(<span style="color:#9AE86C;">Color</span>.<span style="color:#7FD6FF;">fitGreen</span>, in: .<span style="color:#7FD6FF;">rect</span>(cornerRadius: <span style="color:#C2F046;">14</span>))
+    }.<span style="color:#7FD6FF;">disabled</span>(draftReps == <span style="color:#C2F046;">0</span>)
+}
+.<span style="color:#7FD6FF;">background</span>(<span style="color:#9AE86C;">WeeklyVolumeCard</span>.heroBackground, in: .<span style="color:#7FD6FF;">rect</span>(cornerRadius: <span style="color:#C2F046;">24</span>))
+
+<span style="color:#6A6E78;">// logSet: фиксирует подход и запускает отдых</span>
+<span style="color:#FF7AB2;">func</span> <span style="color:#7FD6FF;">logSet</span>(into exercise: <span style="color:#9AE86C;">LoggedExercise</span>) {
+    <span style="color:#FF7AB2;">let</span> set = <span style="color:#9AE86C;">LoggedSet</span>(weight: draftWeight, reps: draftReps, order: order)
+    set.done = <span style="color:#FF7AB2;">true</span>
+    exercise.sets.<span style="color:#7FD6FF;">append</span>(set)
+    startRest()
+}</pre>
+  </div>
+
+  <!-- ===== PART 3C — PROGRESS / HISTORY / PLANS ===== -->
+  <div style="max-width:1180px; margin:48px auto 22px;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; color:#fff; background:#15161A; padding:4px 11px; border-radius:8px;">03</span>
+      <span style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px;">SwiftUI-код — Прогресс · История · Планы</span>
+    </div>
+    <p style="font-size:15px; color:#5C616B; max-width:820px;">Drop-in замены под существующие API (<code>ProgressionAnalyzer</code>, <code>FilterPills</code>, <code>MetricTile</code>, <code>HistoryGrouping</code>, <code>.contentCard</code>). Зависят от <code>WeeklyVolumeCard.heroBackground</code> из блока 01 — добавляйте его первым.</p>
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 22px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#C2780A; letter-spacing:.04em;">ЗАМЕНА</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13.5px; font-weight:700; margin:6px 0 6px;">Progress/ProgressOverviewView.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">Единый лайм-акцент (был синий), текущий вес — основным цветом, метка «1 трен.» при одной точке.</div>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#C2780A; letter-spacing:.04em;">ЗАМЕНА</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13.5px; font-weight:700; margin:6px 0 6px;">Progress/ExerciseProgressChartView.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">Фикс «сломанного» графика: при одной точке — крупный маркер + подсказка «нужно ≥ 2 тренировок».</div>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#C2780A; letter-spacing:.04em;">ЗАМЕНА</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13.5px; font-weight:700; margin:6px 0 6px;">History/HistoryListView.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">Бейдж дня недели слева, тоннаж — главный показатель справа, дата третичная.</div>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#C2780A; letter-spacing:.04em;">ЗАМЕНА</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13.5px; font-weight:700; margin:6px 0 6px;">Plans/PlansListView.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">Hero активного плана (дни · упр · посл. тренировка) + строки прочих планов с цветной полосой.</div>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#C2780A; letter-spacing:.04em;">ЗАМЕНА</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13.5px; font-weight:700; margin:6px 0 6px;">Plans/DayEditorView.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">Схема и вес в одной правой колонке-решётке; вес — основным цветом; группа мышц — лайм-чип.</div>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:18px;">
+      <div style="font-size:12px; font-weight:700; color:#C2780A; letter-spacing:.04em;">ЗАМЕНА</div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13.5px; font-weight:700; margin:6px 0 6px;">Plans/ExerciseEditorView.swift</div>
+      <div style="font-size:13px; color:#5C616B; line-height:1.45;">Сегмент «Фикс / Диапазон», крупные числовые поля (−/+ 44pt), заметка без tofu-глифа.</div>
+    </div>
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 16px;">
+    <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13px; font-weight:700; color:#15161A; background:#E4E6EA; display:inline-block; padding:6px 12px; border-radius:8px 8px 0 0;">HistoryListView.swift — строка с бейджем дня</div>
+    <pre style="margin:0; background:#15161A; color:#E4E6EA; border-radius:0 12px 12px 12px; padding:20px; overflow-x:auto; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:12.5px; line-height:1.62;"><span style="color:#9AE86C;">HStack</span>(spacing: <span style="color:#C2F046;">14</span>) {
+    <span style="color:#9AE86C;">WeekdayBadge</span>(date: session.date)        <span style="color:#6A6E78;">// «ПН / 14» в лайм-плашке 48×48</span>
+
+    <span style="color:#9AE86C;">VStack</span>(alignment: .<span style="color:#7FD6FF;">leading</span>) {
+        <span style="color:#9AE86C;">Text</span>(session.dayName).<span style="color:#7FD6FF;">font</span>(.<span style="color:#7FD6FF;">headline</span>.<span style="color:#7FD6FF;">weight</span>(.<span style="color:#7FD6FF;">bold</span>))
+        <span style="color:#9AE86C;">Text</span>(<span style="color:#C2F046;">"\(session.completedSetsCount) подходов · \(Format.date(...))"</span>)
+            .<span style="color:#7FD6FF;">font</span>(.<span style="color:#7FD6FF;">caption</span>).<span style="color:#7FD6FF;">foregroundStyle</span>(.<span style="color:#7FD6FF;">secondary</span>)  <span style="color:#6A6E78;">// дата третичная</span>
+    }
+    <span style="color:#9AE86C;">Spacer</span>()
+    <span style="color:#9AE86C;">VStack</span>(alignment: .<span style="color:#7FD6FF;">trailing</span>) {            <span style="color:#6A6E78;">// тоннаж — главный показатель</span>
+        <span style="color:#9AE86C;">Text</span>(<span style="color:#9AE86C;">Format</span>.<span style="color:#7FD6FF;">volume</span>(session.totalVolume))
+            .<span style="color:#7FD6FF;">font</span>(.<span style="color:#7FD6FF;">system</span>(.<span style="color:#7FD6FF;">title3</span>, design: .<span style="color:#7FD6FF;">rounded</span>).<span style="color:#7FD6FF;">weight</span>(.<span style="color:#7FD6FF;">heavy</span>))
+        <span style="color:#9AE86C;">Text</span>(<span style="color:#C2F046;">"тоннаж"</span>).<span style="color:#7FD6FF;">font</span>(.<span style="color:#7FD6FF;">caption2</span>).<span style="color:#7FD6FF;">foregroundStyle</span>(.<span style="color:#7FD6FF;">tertiary</span>)
+    }
+}</pre>
+  </div>
+
+  <div style="max-width:1180px; margin:0 auto 30px;">
+    <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13px; font-weight:700; color:#15161A; background:#E4E6EA; display:inline-block; padding:6px 12px; border-radius:8px 8px 0 0;">ExerciseProgressChartView.swift — состояние одной точки</div>
+    <pre style="margin:0; background:#15161A; color:#E4E6EA; border-radius:0 12px 12px 12px; padding:20px; overflow-x:auto; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:12.5px; line-height:1.62;"><span style="color:#6A6E78;">// чинит пустой/«сломанный» график при единственной тренировке</span>
+<span style="color:#FF7AB2;">@ViewBuilder</span> <span style="color:#FF7AB2;">var</span> chartSection: <span style="color:#FF7AB2;">some</span> <span style="color:#9AE86C;">View</span> {
+    <span style="color:#FF7AB2;">if</span> points.count &gt; <span style="color:#C2F046;">1</span> {
+        chart                              <span style="color:#6A6E78;">// обычный AreaMark + LineMark</span>
+    } <span style="color:#FF7AB2;">else</span> {
+        singlePointState                   <span style="color:#6A6E78;">// крупный маркер + подсказка</span>
+    }
+}
+
+<span style="color:#FF7AB2;">var</span> singlePointState: <span style="color:#FF7AB2;">some</span> <span style="color:#9AE86C;">View</span> {
+    <span style="color:#9AE86C;">VStack</span>(spacing: <span style="color:#C2F046;">14</span>) {
+        <span style="color:#9AE86C;">ZStack</span> { <span style="color:#9AE86C;">Circle</span>().<span style="color:#7FD6FF;">fill</span>(.<span style="color:#7FD6FF;">fitGreen</span>.<span style="color:#7FD6FF;">opacity</span>(<span style="color:#C2F046;">0.15</span>)); <span style="color:#9AE86C;">Text</span>(<span style="color:#9AE86C;">Format</span>.<span style="color:#7FD6FF;">weight</span>(current)) }
+        <span style="color:#9AE86C;">Text</span>(<span style="color:#C2F046;">"Первая точка записана"</span>).<span style="color:#7FD6FF;">font</span>(.<span style="color:#7FD6FF;">headline</span>.<span style="color:#7FD6FF;">bold</span>())
+        <span style="color:#9AE86C;">Text</span>(<span style="color:#C2F046;">"Завершите ещё одну тренировку — появится график."</span>)
+    }.<span style="color:#7FD6FF;">contentCard</span>(cornerRadius: <span style="color:#C2F046;">18</span>)
+}</pre>
+  </div>
+
+  <!-- ========================= PART 4 — BRAND ========================= -->
+  <div style="max-width:1180px; margin:64px auto 30px;">
+    <div style="display:flex; align-items:baseline; gap:14px; border-top:2px solid #15161A; padding-top:18px;">
+      <span style="font-family:'Oswald',sans-serif; font-weight:700; font-size:30px;">Часть 4</span>
+      <span style="font-size:19px; color:#3A3D45;">Бренд — иконка, экран загрузки, Liquid Glass</span>
+    </div>
+    <p style="font-size:15px; color:#5C616B; max-width:820px; margin:10px 0 0;">И иконка, и сплэш в проекте уже были — в старом «Apple Fitness» стиле. Перевёл в новое направление: глубокий чёрный + лайм-марка из растущих баров (та же графика, что энергобары и лента недели).</p>
+  </div>
+
+  <!-- ICON before/after -->
+  <div style="max-width:1180px; margin:0 auto 28px;">
+    <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.1em; font-size:13px; color:#6A6E78; margin-bottom:14px;">ИКОНКА ПРИЛОЖЕНИЯ</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:24px; align-items:center;">
+      <div style="text-align:center;">
+        <img src="current_icon.png" alt="Было" style="width:150px; height:150px; border-radius:34px; box-shadow:0 10px 30px -8px rgba(20,22,26,.4);">
+        <div style="font-size:13px; font-weight:700; color:#8A8E98; margin-top:12px; letter-spacing:.04em;">БЫЛО</div>
+        <div style="font-size:13px; color:#8A8E98;">гантель · зелёный градиент</div>
+      </div>
+      <div style="text-align:center;">
+        <img src="swift/Assets/AppIcon.png" alt="Стало" style="width:150px; height:150px; border-radius:34px; box-shadow:0 14px 40px -8px rgba(194,240,70,.35);">
+        <div style="font-size:13px; font-weight:700; color:#15161A; margin-top:12px; letter-spacing:.04em;">СТАЛО</div>
+        <div style="font-size:13px; color:#5C616B;">растущие бары · глубокий чёрный</div>
+      </div>
+      <div style="background:#fff; border-radius:16px; padding:18px 20px;">
+        <div style="font-weight:700; font-size:15px; margin-bottom:8px;">Почему так</div>
+        <div style="font-size:14px; color:#5C616B; line-height:1.55;">Гантель — самый частый штамп среди фитнес-иконок, легко потеряться в App Store. Растущие бары читаются как <strong>прогрессия рабочего веса</strong> — суть приложения — и совпадают с языком интерфейса (энергобары, лента недели). Чёрный фон делает лайм заметным на любых обоях; лёгкий наклон даёт ощущение движения.</div>
+        <div style="display:flex; gap:8px; margin-top:14px; align-items:center;">
+          <div style="text-align:center;"><img src="swift/Assets/AppIcon-Dark.png" style="width:54px; height:54px; border-radius:13px; border:1px solid #E2E4E8;"><div style="font-size:11px; color:#8A8E98; margin-top:5px;">Dark</div></div>
+          <div style="text-align:center;"><img src="swift/Assets/AppIcon-Tinted.png" style="width:54px; height:54px; border-radius:13px; border:1px solid #E2E4E8;"><div style="font-size:11px; color:#8A8E98; margin-top:5px;">Tinted</div></div>
+          <div style="flex:1; font-size:12.5px; color:#8A8E98; line-height:1.4;">Три варианта под iOS 18+ (Light / Dark / Tinted) — кладутся в существующий <code>AppIcon.appiconset</code> поверх старых PNG.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPLASH + TAB BAR -->
+  <div style="max-width:1180px; margin:0 auto 28px; display:grid; grid-template-columns:280px 280px 1fr; gap:28px; align-items:start;">
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">ЗАГРУЗКА — БЫЛО</div>
+      <div style="width:280px; height:560px; background:#fff; border-radius:40px; box-shadow:0 24px 50px -18px rgba(20,22,26,.3); overflow:hidden; position:relative; border:1px solid #E2E4E8; display:flex; align-items:center; justify-content:center;">
+        <div style="text-align:center;">
+          <div style="width:104px; height:104px; margin:0 auto; position:relative;">
+            <div style="position:absolute; inset:0; border-radius:50%; border:12px solid #FF375F;"></div>
+            <div style="position:absolute; inset:17px; border-radius:50%; border:12px solid #21E1E7;"></div>
+            <div style="position:absolute; inset:34px; border-radius:50%; border:12px solid #5BC500;"></div>
+          </div>
+          <div style="font-family:-apple-system,sans-serif; font-weight:700; font-size:25px; margin-top:22px;">Тренировки</div>
+          <div style="font-size:13px; color:#8A8E98; margin-top:4px;">Дневник прогрессии веса</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:12px; font-weight:700; letter-spacing:.08em; color:#6A6E78; margin-bottom:10px;">ЗАГРУЗКА — СТАЛО</div>
+      <div style="width:280px; height:560px; background:radial-gradient(circle at 50% 42%, rgba(194,240,70,.22), transparent 58%), #0A0B0D; border-radius:40px; box-shadow:0 24px 50px -18px rgba(0,0,0,.5); overflow:hidden; position:relative; border:1px solid #1C1E22; display:flex; align-items:center; justify-content:center;">
+        <div style="text-align:center;">
+          <div style="display:flex; align-items:flex-end; justify-content:center; gap:9px; height:96px; filter:drop-shadow(0 0 22px rgba(194,240,70,.5));">
+            <div style="width:20px; height:48px; border-radius:10px; background:#C2F046;"></div>
+            <div style="width:20px; height:71px; border-radius:10px; background:#C2F046;"></div>
+            <div style="width:20px; height:96px; border-radius:10px; background:#C2F046;"></div>
+          </div>
+          <div style="font-family:-apple-system,sans-serif; font-weight:800; font-size:27px; color:#fff; margin-top:26px;">Тренировки</div>
+          <div style="font-size:13px; color:rgba(255,255,255,.55); margin-top:5px;">Дневник прогрессии веса</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:sticky; top:30px;">
+      <div style="font-family:'Oswald',sans-serif; font-weight:600; font-size:18px; margin-bottom:14px;">Экран загрузки</div>
+      <div style="background:#fff; border-radius:14px; padding:15px 16px; margin-bottom:14px;"><div style="font-weight:700; font-size:14.5px; margin-bottom:4px;">Бары «вырастают» при запуске</div><div style="font-size:13.5px; color:#5C616B; line-height:1.5;">Три капсулы пружинисто поднимаются от 8pt до полной высоты с задержкой 0.08с между ними, затем проявляется название. Файл <code>SplashScreenView.swift</code> — заменяет старую версию с кольцами.</div></div>
+
+      <div style="font-family:'Oswald',sans-serif; font-weight:600; font-size:18px; margin:22px 0 14px;">Liquid Glass таб-бар</div>
+      <div style="background:#15161A; border-radius:16px; padding:18px 20px; color:#E4E6EA;">
+        <div style="font-size:14px; line-height:1.55;">На <strong>iOS 26</strong> нативный <code style="color:#C2F046;">TabView</code> сам рендерит Liquid Glass — отдельную плашку рисовать <strong>не нужно и вредно</strong> (сломает системный эффект). Достаточно не подменять фон и задать единый акцент:</div>
+        <pre style="margin:12px 0 0; background:#0A0B0D; border-radius:10px; padding:14px; overflow-x:auto; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:12px; line-height:1.6; color:#E4E6EA;"><span style="color:#9AE86C;">TabView</span> {
+    <span style="color:#9AE86C;">Tab</span>(<span style="color:#C2F046;">"Тренировка"</span>, systemImage: <span style="color:#C2F046;">"figure.strengthtraining.traditional"</span>) {
+        <span style="color:#9AE86C;">StartWorkoutView</span>()
+    }
+    <span style="color:#6A6E78;">// … остальные вкладки</span>
+}
+.<span style="color:#7FD6FF;">tint</span>(.<span style="color:#7FD6FF;">fitGreen</span>)        <span style="color:#6A6E78;">// единый лайм-акцент активной вкладки</span></pre>
+        <div style="font-size:13px; color:#9A9EA8; line-height:1.5; margin-top:12px;">Если в проекте остался кастомный фон таб-бара (<code>.toolbarBackground</code> / <code>UITabBar.appearance()</code>) — уберите его: именно он мешает стеклу. Glass работает поверх скролл-контента сам.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1180px; margin:40px auto 0; padding-top:22px; border-top:2px solid #15161A;">
+    <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:24px;">Готово — весь редизайн в коде</div>
+    <div style="font-size:15px; color:#5C616B; line-height:1.6; margin-top:8px; max-width:860px;">11 <code>.swift</code>-файлов покрывают все экраны из аудита: главный, активная сессия, прогресс (список + график), история, планы и оба редактора. Все — drop-in под ваши <code>Theme.swift</code>, <code>FitnessComponents.swift</code> и модели SwiftData; новые компоненты вынесены в отдельные файлы и ничего существующего не ломают.</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+      <div style="font-size:13.5px; color:#3A3D45; background:#fff; border-radius:10px; padding:9px 14px;"><strong>Порядок интеграции:</strong> сначала EnergyComponents + WeeklyVolumeCard (от них зависят hero-фоны), затем остальные файлы — каждый заменяет одноимённый.</div>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+</body>
+</html>
