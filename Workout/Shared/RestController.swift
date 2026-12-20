@@ -34,6 +34,10 @@ final class RestController {
         static let label = "rest.label"
     }
 
+    /// Конец тренировки нужен и приложению на часах, но связь с ними живёт
+    /// только в приложении: виджет-таргет её не видит, поэтому — через хук.
+    static var onWorkoutEnd: (() -> Void)?
+
     private let defaults = UserDefaults.standard
     private let notificationID = "rest.end"
     private var isNotificationAuthorized = false
@@ -50,10 +54,13 @@ final class RestController {
 
     // MARK: - Управление отдыхом
 
-    func start(duration: TimeInterval, label: String) {
+    func start(duration: TimeInterval, label: String, from start: Date = .now) {
+        let length = max(duration, 15)
+        let end = start.addingTimeInterval(length)
+        guard end > .now else { return }
         self.label = label
-        total = max(duration, 15)
-        endDate = Date().addingTimeInterval(total)
+        total = length
+        endDate = end
         commit()
     }
 
@@ -68,6 +75,24 @@ final class RestController {
         guard endDate != nil else { return }
         endDate = nil
         commit()
+    }
+
+    /// Конец тренировки: завершение, удаление или сессия пропала без экрана.
+    /// В отличие от `stop()` активность перед закрытием не патчится, иначе
+    /// обновление и закрытие уходят разными задачами и могут прийти в обратном
+    /// порядке. Гасятся все активности тренировки: после перезапуска приложения
+    /// рядом со «своей» может жить и осиротевшая.
+    func endWorkout() {
+        endDate = nil
+        defaults.removeObject(forKey: Key.end)
+        scheduleNotification()
+        let running = Activity<WorkoutActivityAttributes>.activities
+        Task {
+            for activity in running {
+                await activity.end(nil, dismissalPolicy: .immediate)
+            }
+        }
+        Self.onWorkoutEnd?()
     }
 
     /// Сохранение + побочные эффекты, одинаковые для всех изменений состояния.
@@ -101,6 +126,14 @@ final class RestController {
         default:
             isNotificationAuthorized = false
         }
+    }
+
+    /// Процесс, поднятый кнопкой Live Activity, ещё не знает, разрешены ли
+    /// уведомления: без этой проверки продление отдыха сняло бы уведомление и
+    /// не поставило новое. Только читает статус, системный запрос не показывает.
+    func refreshNotificationAuthorization() async {
+        let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        isNotificationAuthorized = [.authorized, .provisional, .ephemeral].contains(status)
     }
 
     /// Заблокированный айфон зеркалит это уведомление на Apple Watch — так конец

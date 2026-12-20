@@ -20,14 +20,19 @@ struct ActiveSessionView: View {
     @Query private var allSessions: [WorkoutSession]
 
     @AppStorage(GoalKey.rest) private var restDuration = GoalKey.defaultRest
+    @AppStorage(GymKey.leverWeight) private var leverWeight = GymKey.defaultLeverWeight
 
     @State private var showDiscardConfirm = false
+    /// Упражнение, вес которого набирают блинами.
+    @State private var plateTarget: LoggedExercise?
     @State private var showUnfinishedConfirm = false
     @State private var showAddExercise = false
     @State private var showReplaceExercise = false
     @State private var page = 0
     @State private var draftWeight: Double = 0
     @State private var draftReps: Int = 0
+    /// Довесок включённого рычага, уже входящий в `draftWeight`; 0 — выключен.
+    @State private var draftLever: Double = 0
     @State private var draftIsWarmup = false
     @State private var draftRPE: Int? = nil
     /// Подход, к которому сейчас пишется заметка.
@@ -40,6 +45,9 @@ struct ActiveSessionView: View {
     /// Общее состояние отдыха: им же управляют кнопки Live Activity, поэтому
     /// оно живёт вне вью и переживает выгрузку приложения из памяти.
     private let rest = RestController.shared
+    /// Подходы, записанные с часов, приходят через базу; отсюда — только
+    /// упражнение, на которое надо перелистнуть.
+    private let watchLog = WatchSetLogger.shared
     @State private var restTask: Task<Void, Never>?
     @State private var activity: Activity<WorkoutActivityAttributes>?
 
@@ -108,7 +116,6 @@ struct ActiveSessionView: View {
         .background(Color.appBackground)
         .navigationTitle(session.dayName)
         .navigationBarTitleDisplayMode(.inline)
-        .scrollDismissesKeyboard(.interactively)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -145,6 +152,9 @@ struct ActiveSessionView: View {
             .padding(.vertical, 12)
             .background(.bar)
         }
+        // После нижней панели, чтобы клавиша подтверждения села вплотную к
+        // клавиатуре: та закрывает и панель «Записать подход», и сам тайл.
+        .keyboardDoneToolbar()
         .alert("Удалить эту тренировку?", isPresented: $showDiscardConfirm) {
             Button("Удалить", role: .destructive) { discard() }
             Button("Отмена", role: .cancel) {}
@@ -181,10 +191,33 @@ struct ActiveSessionView: View {
                 initialName: exercises.indices.contains(page) ? exercises[page].exerciseName : ""
             ) { draft in replaceCurrentExercise(with: draft) }
         }
-        .onAppear { startActivity(); loadRecords(); syncDraft() }
+        .sheet(item: $plateTarget) { exercise in
+            PlateLoaderView(exerciseName: exercise.exerciseName,
+                            initialWeight: max(0, draftWeight - draftLever)) { total in
+                draftWeight = (total + draftLever).rounded(toPlaces: 2)
+            }
+        }
+        .onAppear { focusWatchExercise(); startActivity(); loadRecords(); syncDraft() }
         .task { await rest.requestNotificationAuthorization() }
         .onChange(of: page) { _, _ in syncDraft() }
         .onChange(of: doneSets) { _, _ in updateActivity() }
+        .onChange(of: upcomingSet) { _, _ in updateActivity() }
+        .onChange(of: watchLog.focus) { _, _ in
+            withAnimation(.snappy) { focusWatchExercise() }
+            syncDraft()
+        }
+        .onChange(of: watchDraft) { _, draft in
+            watchLog.draft = draft
+            WatchBridge.shared.publish(session: session, focus: currentExercise)
+        }
+        .onChange(of: watchState, initial: true) { _, _ in
+            WatchBridge.shared.publish(session: session, focus: currentExercise)
+        }
+        // Упражнение могут пропустить с часов — страница не должна вылететь
+        // за конец списка.
+        .onChange(of: exercises.count) { _, count in
+            page = min(page, max(count - 1, 0))
+        }
         // Единая реакция на любой источник изменений: карточка, кнопки Live
         // Activity или возврат из фона.
         .onChange(of: rest.endDate) { _, _ in
@@ -200,7 +233,12 @@ struct ActiveSessionView: View {
         // Активность НЕ завершаем здесь: иначе она гаснет при сворачивании/выгрузке
         // приложения. Live Activity живёт независимо от процесса и закрывается
         // только при явном завершении/сбросе тренировки.
-        .onDisappear { restTask?.cancel() }
+        .onDisappear {
+            restTask?.cancel()
+            watchLog.clearFocus()
+            watchLog.draft = nil
+            WatchBridge.shared.publish()
+        }
     }
 
     /// Свободная тренировка начинается пустой: первый шаг — добавить упражнение.
@@ -229,10 +267,9 @@ struct ActiveSessionView: View {
                     .font(.caption2.weight(.bold)).tracking(0.5)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Text("\(doneSets)/\(totalSets) подходов")
-                    .font(.caption.weight(.semibold)).monospacedDigit()
+                RollingNumber("\(doneSets)/\(totalSets) подходов")
+                    .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
             }
             exerciseStrip
         }
@@ -380,13 +417,16 @@ struct ActiveSessionView: View {
                         .background(Color.white.opacity(0.05), in: .rect(cornerRadius: 12))
                     }
 
-                    HStack(spacing: 12) {
-                        WeightTile(weight: $draftWeight)
-                        if exercise.isTimeBased == true {
-                            SecondsTile(seconds: $draftReps)
-                        } else {
-                            RepsTile(reps: $draftReps)
+                    VStack(spacing: 10) {
+                        HStack(spacing: 12) {
+                            WeightTile(weight: $draftWeight)
+                            if exercise.isTimeBased == true {
+                                SecondsTile(seconds: $draftReps)
+                            } else {
+                                RepsTile(reps: $draftReps)
+                            }
                         }
+                        weightTools(for: exercise)
                     }
 
                     // Разминка и RPE: помечаются до записи подхода.
@@ -521,6 +561,66 @@ struct ActiveSessionView: View {
         }
     }
 
+    /// Быстрый набор веса: блинами и довеском рычага блочного тренажёра.
+    private func weightTools(for exercise: LoggedExercise) -> some View {
+        HStack(spacing: 8) {
+            heroToolButton("Блины", systemImage: "circle.circle",
+                           label: "Набрать вес блинами") {
+                plateTarget = exercise
+            }
+            if leverWeight > 0 || draftLever > 0 {
+                let leverOn = draftLever > 0
+                let amount = leverOn ? draftLever : leverWeight
+                heroToolButton("Рычаг +\(Format.number(amount))",
+                               systemImage: leverOn ? "checkmark" : "plus",
+                               label: "Рычаг, \(Format.weight(amount))",
+                               isOn: leverOn) {
+                    toggleLever()
+                }
+            }
+            Spacer(minLength: 0)
+        }
+    }
+
+    private func heroToolButton(_ title: String, systemImage: String, label: String,
+                                isOn: Bool? = nil,
+                                action: @escaping () -> Void) -> some View {
+        let active = isOn == true
+        return Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: systemImage)
+                    .contentTransition(.symbolEffect(.replace))
+                Text(title).monospacedDigit()
+            }
+            .font(.caption.weight(.bold))
+            .foregroundStyle(active ? AnyShapeStyle(.black) : AnyShapeStyle(.white.opacity(0.85)))
+            .padding(.horizontal, 12)
+            .frame(minHeight: 36)
+            .background(active ? AnyShapeStyle(Color.fitGreen) : AnyShapeStyle(Color.white.opacity(0.08)),
+                        in: .capsule)
+            .contentShape(.capsule)
+        }
+        .buttonStyle(PressableCardStyle())
+        .accessibilityLabel(label)
+        .accessibilityValue(isOn.map { $0 ? "включён" : "выключен" } ?? "")
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
+
+    /// Рычаг либо висит, либо нет: включение добавляет довесок к весу,
+    /// выключение снимает ровно тот, что был добавлен.
+    private func toggleLever() {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        withAnimation(.snappy(duration: 0.15)) {
+            if draftLever > 0 {
+                draftWeight = max(0, draftWeight - draftLever).rounded(toPlaces: 2)
+                draftLever = 0
+            } else {
+                draftLever = leverWeight
+                draftWeight = (draftWeight + leverWeight).rounded(toPlaces: 2)
+            }
+        }
+    }
+
     // MARK: - Завершение
 
     /// Упражнения, в которых остались незакрытые подходы.
@@ -547,20 +647,13 @@ struct ActiveSessionView: View {
     /// Подставляет в драфт значения последнего записанного подхода, а если
     /// записей ещё нет — план на ближайший подход.
     private func syncDraft() {
-        guard exercises.indices.contains(page) else { return }
-        let ex = exercises[page]
-        if let lastDone = ex.sortedSets.last(where: \.done) {
-            draftWeight = lastDone.weight
-            draftReps = lastDone.reps
-        } else if let next = ex.sortedSets.first(where: { !$0.done }) {
-            draftWeight = next.weight
-            draftReps = next.reps
-        }
+        guard exercises.indices.contains(page),
+              let values = exercises[page].upcomingValues else { return }
+        draftWeight = values.weight
+        draftReps = values.reps
+        draftLever = values.lever
     }
 
-    /// Заполняет ближайший незакрытый подход плана. Лишние подходы сверх плана
-    /// добавляются в конец — от этого зависит и счётчик «выполнено из всего»,
-    /// и полоса прогресса в Live Activity.
     private func logSet(into exercise: LoggedExercise) {
         let beatsRecord = !draftIsWarmup && isRecord(draftWeight, for: exercise.exerciseName)
         if beatsRecord {
@@ -570,24 +663,8 @@ struct ActiveSessionView: View {
         }
 
         withAnimation(.snappy) {
-            // Разминка не занимает слот плана: рабочих подходов должно остаться
-            // столько же, сколько запланировано.
-            if !draftIsWarmup, let slot = exercise.sortedSets.first(where: { !$0.done }) {
-                slot.weight = draftWeight
-                slot.reps = draftReps
-                slot.rpe = draftRPE
-                slot.isWarmup = nil
-                slot.done = true
-            } else {
-                // Разминка встаёт перед рабочими подходами, лишний рабочий — в конец.
-                let order = draftIsWarmup
-                    ? (exercise.sets.map(\.order).min() ?? 0) - 1
-                    : (exercise.sets.map(\.order).max() ?? -1) + 1
-                exercise.sets.append(
-                    LoggedSet(weight: draftWeight, reps: draftReps, order: order, done: true,
-                              isWarmup: draftIsWarmup ? true : nil, rpe: draftRPE)
-                )
-            }
+            exercise.logSet(weight: draftWeight, reps: draftReps,
+                            isWarmup: draftIsWarmup, rpe: draftRPE, lever: draftLever)
         }
         draftRPE = nil
         draftIsWarmup = false
@@ -628,14 +705,8 @@ struct ActiveSessionView: View {
 
     /// Следующее упражнение входит в тот же суперсет, что и текущее.
     private func isSupersetLink(at index: Int) -> Bool {
-        guard exercises.indices.contains(index), index + 1 < exercises.count else { return false }
-        guard let group = supersetGroup(of: exercises[index]) else { return false }
-        return supersetGroup(of: exercises[index + 1]) == group
-    }
-
-    /// Номер суперсета берётся из плана: в сессии его копия не нужна.
-    private func supersetGroup(of exercise: LoggedExercise) -> Int? {
-        session.day?.exercises.first { $0.name == exercise.exerciseName }?.supersetGroup
+        guard exercises.indices.contains(index) else { return false }
+        return session.supersetPartner(after: exercises[index]) != nil
     }
 
     private func adjustRest(by seconds: TimeInterval) {
@@ -688,7 +759,6 @@ struct ActiveSessionView: View {
 
     private func finish() {
         restTask?.cancel()
-        rest.stop()          // снять запланированное уведомление об отдыхе
         session.isCompleted = true
         // `date` — момент старта, его не трогаем: по паре дат считается длительность.
         session.finishedAt = .now
@@ -700,7 +770,6 @@ struct ActiveSessionView: View {
 
     private func discard() {
         restTask?.cancel()
-        rest.stop()
         endActivity()
         context.delete(session)
         dismiss()
@@ -733,19 +802,11 @@ struct ActiveSessionView: View {
         syncDraft()
     }
 
-    /// Пропуск: незакрытые подходы упражнения снимаются, чтобы оно не мешало
-    /// завершению, а записанное сохраняется.
     private func skipCurrentExercise() {
         guard exercises.indices.contains(page) else { return }
         let exercise = exercises[page]
-        let pending = exercise.sets.filter { !$0.done }
         withAnimation(.snappy) {
-            exercise.sets.removeAll { !$0.done }
-            for set in pending { context.delete(set) }
-            if exercise.sets.isEmpty {
-                session.exercises.removeAll { $0 === exercise }
-                context.delete(exercise)
-            }
+            session.skipPendingSets(of: exercise)
             page = min(page, max(session.exercises.count - 1, 0))
         }
         syncDraft()
@@ -758,12 +819,13 @@ struct ActiveSessionView: View {
             isTimeBased: draft.isTimeBased ? true : nil
         )
         for index in 0..<max(draft.sets, 1) {
-            exercise.sets.append(LoggedSet(weight: draft.weight, reps: draft.reps, order: index))
+            exercise.sets.append(LoggedSet(weight: draft.weight, reps: draft.reps, order: index,
+                                           leverWeight: draft.lever))
         }
         return exercise
     }
 
-    // MARK: - Live Activity (без изменений)
+    // MARK: - Live Activity
 
     /// Запускает Live Activity либо «усыновляет» уже идущую (после перезапуска
     /// приложения), чтобы она пережила выгрузку из памяти и не задвоилась.
@@ -796,22 +858,54 @@ struct ActiveSessionView: View {
         Task { await activity.update(ActivityContent(state: makeState(), staleDate: staleDate)) }
     }
 
+    /// Вместе с активностью снимаются отдых и его уведомление.
     private func endActivity() {
-        guard let activity else { return }
-        let finalState = WorkoutActivityAttributes.ContentState(
-            setsDone: doneSets, setsTotal: totalSets,
-            restEndDate: nil, restDuration: rest.total
-        )
-        Task { await activity.end(ActivityContent(state: finalState, staleDate: nil), dismissalPolicy: .immediate) }
-        self.activity = nil
+        activity = nil
+        rest.endWorkout()
     }
 
     /// Текущее состояние для контента Live Activity.
     private func makeState() -> WorkoutActivityAttributes.ContentState {
         WorkoutActivityAttributes.ContentState(
             setsDone: doneSets, setsTotal: totalSets,
-            restEndDate: rest.endDate, restDuration: rest.total
+            restEndDate: rest.endDate, restDuration: rest.total,
+            nextSet: upcomingSet
         )
+    }
+
+    /// Подход для кнопки «Записать» на часах. На открытом упражнении — значения
+    /// из драфта, ровно как на экране; если оно уже закрыто — ближайшее
+    /// незакрытое дальше.
+    private var upcomingSet: WorkoutActivityAttributes.ContentState.NextSet? {
+        let current = exercises.indices.contains(page) ? exercises[page] : nil
+        guard let target = session.upcomingExercise(from: current) else { return nil }
+        return target === current
+            ? target.activityNextSet(weight: draftWeight, reps: draftReps)
+            : target.activityNextSet()
+    }
+
+    private var currentExercise: LoggedExercise? {
+        exercises.indices.contains(page) ? exercises[page] : nil
+    }
+
+    /// Снимок для приложения на часах: меняется вместе с подходами, отдыхом
+    /// и страницей.
+    private var watchState: WatchState {
+        WatchBridge.shared.state(for: session, focus: currentExercise)
+    }
+
+    private var watchDraft: WatchSetLogger.Draft? {
+        guard let exercise = currentExercise else { return nil }
+        return .init(order: exercise.order, doneCount: exercise.sets.filter(\.done).count,
+                     weight: draftWeight, reps: draftReps, lever: draftLever)
+    }
+
+    /// Перелистывает на упражнение, к которому перешли с часов.
+    private func focusWatchExercise() {
+        guard let focus = watchLog.focus, focus.session == session.persistentModelID,
+              let index = exercises.firstIndex(where: { $0.order == focus.order })
+        else { return }
+        page = index
     }
 
     /// Во время отдыха контент устаревает к моменту его окончания.
@@ -827,6 +921,7 @@ struct SessionExerciseDraft {
     var reps: Int
     var weight: Double
     var isTimeBased: Bool
+    var lever: Double?
 }
 
 struct AddSessionExerciseView: View {
@@ -837,12 +932,16 @@ struct AddSessionExerciseView: View {
     var onAdd: (SessionExerciseDraft) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Query private var sessions: [WorkoutSession]
+    @Query private var plans: [WorkoutPlan]
 
     @State private var name: String
     @State private var sets = 3
     @State private var reps = 10
     @State private var weight: Double = 0
     @State private var isTimeBased = false
+    /// Прошлая тренировка по выбранному названию: из неё подставлены поля.
+    @State private var lastTime: ProgressionAnalyzer.LastPerformance?
 
     init(title: String = "Добавить упражнение",
          confirmTitle: String = "Добавить",
@@ -870,6 +969,17 @@ struct AddSessionExerciseView: View {
                         Eyebrow("Название")
                         ExerciseNameField(name: $name,
                                           placeholder: "Например: Отжимания на брусьях")
+                        if let lastTime {
+                            HStack(spacing: 6) {
+                                Image(systemName: "clock.arrow.circlepath")
+                                Text("Прошлый раз (\(Format.date(lastTime.date))): \(lastTime.summary)")
+                                    .lineLimit(2)
+                                Spacer(minLength: 0)
+                            }
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .transition(.opacity)
+                        }
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
@@ -902,6 +1012,9 @@ struct AddSessionExerciseView: View {
             .background(Color.appBackground)
             .navigationBarTitleDisplayMode(.inline)
             .keyboardDoneToolbar()
+            .onChange(of: name, initial: true) { _, new in
+                prefill(for: new.trimmingCharacters(in: .whitespacesAndNewlines))
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Отмена") { dismiss() }
@@ -910,7 +1023,8 @@ struct AddSessionExerciseView: View {
                     Button(confirmTitle) {
                         onAdd(SessionExerciseDraft(
                             name: name.trimmingCharacters(in: .whitespacesAndNewlines),
-                            sets: sets, reps: reps, weight: weight, isTimeBased: isTimeBased
+                            sets: sets, reps: reps, weight: weight, isTimeBased: isTimeBased,
+                            lever: lastTime.flatMap { $0.topWeight == weight ? $0.topLever : nil }
                         ))
                         dismiss()
                     }
@@ -920,6 +1034,33 @@ struct AddSessionExerciseView: View {
             }
         }
         .presentationDetents([.large])
+    }
+
+    /// Знакомое упражнение сразу получает схему и вес прошлой тренировки,
+    /// а если его ещё не делали — цель из плана.
+    private func prefill(for name: String) {
+        guard !name.isEmpty else { return }
+        if let last = ProgressionAnalyzer.lastPerformance(for: name, in: sessions) {
+            withAnimation(.snappy(duration: 0.2)) {
+                lastTime = last
+                isTimeBased = last.isTimeBased
+                sets = min(max(last.sets.count, 1), 12)
+                reps = last.topReps
+                weight = last.topWeight
+            }
+            return
+        }
+        withAnimation(.snappy(duration: 0.2)) { lastTime = nil }
+        let planned = plans.lazy
+            .flatMap(\.days)
+            .flatMap(\.exercises)
+            .first { $0.name == name }
+        if let planned {
+            isTimeBased = planned.isTimeBased == true
+            sets = min(max(planned.targetSets, 1), 12)
+            reps = planned.targetReps
+            weight = planned.targetWeight ?? 0
+        }
     }
 
     private func typeButton(_ label: String, selected: Bool, _ action: @escaping () -> Void) -> some View {

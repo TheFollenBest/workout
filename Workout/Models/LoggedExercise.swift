@@ -93,4 +93,48 @@ final class LoggedExercise {
         let working = workingSets
         return !working.isEmpty && working.allSatisfy(\.done)
     }
+
+    /// В плане остался хотя бы один незакрытый подход.
+    var hasPendingSet: Bool {
+        sets.contains { !$0.done }
+    }
+
+    /// Вес, повторы и рычаг для ближайшего подхода: как в последнем записанном,
+    /// а если записей ещё нет — из плана.
+    var upcomingValues: (weight: Double, reps: Int, lever: Double)? {
+        if let lastDone = sortedSets.last(where: \.done) {
+            return (lastDone.weight, lastDone.reps, lastDone.leverWeight ?? 0)
+        }
+        if let next = sortedSets.first(where: { !$0.done }) {
+            return (next.weight, next.reps, next.leverWeight ?? 0)
+        }
+        return nil
+    }
+
+    /// Заполняет ближайший незакрытый подход плана. Лишние подходы сверх плана
+    /// добавляются в конец — от этого зависит и счётчик «выполнено из всего»,
+    /// и полоса прогресса в Live Activity.
+    func logSet(weight: Double, reps: Int, isWarmup: Bool = false, rpe: Int? = nil,
+                lever: Double? = nil) {
+        let lever = (lever ?? 0) > 0 ? lever : nil
+        // Разминка не занимает слот плана: рабочих подходов должно остаться
+        // столько же, сколько запланировано.
+        if !isWarmup, let slot = sortedSets.first(where: { !$0.done }) {
+            slot.weight = weight
+            slot.reps = reps
+            slot.rpe = rpe
+            slot.leverWeight = lever
+            slot.isWarmup = nil
+            slot.done = true
+        } else {
+            // Разминка встаёт перед рабочими подходами, лишний рабочий — в конец.
+            let order = isWarmup
+                ? (sets.map(\.order).min() ?? 0) - 1
+                : (sets.map(\.order).max() ?? -1) + 1
+            sets.append(
+                LoggedSet(weight: weight, reps: reps, order: order, done: true,
+                          isWarmup: isWarmup ? true : nil, rpe: rpe, leverWeight: lever)
+            )
+        }
+    }
 }

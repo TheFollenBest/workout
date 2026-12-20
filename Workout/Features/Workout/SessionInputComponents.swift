@@ -16,37 +16,13 @@ import UIKit
 
 struct WeightTile: View {
     @Binding var weight: Double
-    @FocusState private var focused: Bool
-    @State private var text: String = ""
 
     var body: some View {
         InputTileChrome(title: "Вес, кг") {
-            // Настоящее поле вместо прозрачной подложки под текстом: видны
-            // курсор и выделение, значение нормализуется на потере фокуса.
-            TextField("0", text: $text)
-                .keyboardType(.decimalPad)
-                .focused($focused)
-                .multilineTextAlignment(.center)
-                .font(.oswald(44, .bold))
-                .foregroundStyle(.white)
-                .tint(Color.fitGreen)
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .frame(height: 44)
-                .onChange(of: text) { _, new in
-                    guard focused else { return }
-                    weight = max(0, Double(new.replacingOccurrences(of: ",", with: ".")) ?? 0)
-                }
-                .onChange(of: weight) { _, new in
-                    guard !focused else { return }
-                    text = Format.number(new)
-                }
-                .onChange(of: focused) { _, isFocused in
-                    if !isFocused { text = Format.number(weight) }
-                }
-                .onAppear { text = Format.number(weight) }
-                .accessibilityLabel("Вес в килограммах")
+            NumberField(value: $weight, alignment: .center,
+                        unsetStyle: AnyShapeStyle(.white.opacity(0.35)),
+                        label: "Вес в килограммах")
+                .tileNumberStyle()
         } onMinus: {
             weight = max(0, weight - 2.5)
         } onPlus: {
@@ -59,35 +35,13 @@ struct WeightTile: View {
 
 struct RepsTile: View {
     @Binding var reps: Int
-    @FocusState private var focused: Bool
-    @State private var text: String = ""
 
     var body: some View {
         InputTileChrome(title: "Повторы") {
-            TextField("0", text: $text)
-                .keyboardType(.numberPad)
-                .focused($focused)
-                .multilineTextAlignment(.center)
-                .font(.oswald(44, .bold))
-                .foregroundStyle(.white)
-                .tint(Color.fitGreen)
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .frame(height: 44)
-                .onChange(of: text) { _, new in
-                    guard focused else { return }
-                    reps = max(0, Int(new.filter(\.isNumber)) ?? 0)
-                }
-                .onChange(of: reps) { _, new in
-                    guard !focused else { return }
-                    text = "\(new)"
-                }
-                .onChange(of: focused) { _, isFocused in
-                    if !isFocused { text = "\(reps)" }
-                }
-                .onAppear { text = "\(reps)" }
-                .accessibilityLabel("Количество повторений")
+            NumberField(value: $reps, alignment: .center,
+                        unsetStyle: AnyShapeStyle(.white.opacity(0.35)),
+                        label: "Количество повторений")
+                .tileNumberStyle()
         } onMinus: {
             reps = max(0, reps - 1)
         } onPlus: {
@@ -100,40 +54,31 @@ struct RepsTile: View {
 
 struct SecondsTile: View {
     @Binding var seconds: Int
-    @FocusState private var focused: Bool
-    @State private var text: String = ""
 
     var body: some View {
         InputTileChrome(title: "Секунды") {
-            TextField("0", text: $text)
-                .keyboardType(.numberPad)
-                .focused($focused)
-                .multilineTextAlignment(.center)
-                .font(.oswald(44, .bold))
-                .foregroundStyle(.white)
-                .tint(Color.fitGreen)
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .frame(height: 44)
-                .onChange(of: text) { _, new in
-                    guard focused else { return }
-                    seconds = max(0, Int(new.filter(\.isNumber)) ?? 0)
-                }
-                .onChange(of: seconds) { _, new in
-                    guard !focused else { return }
-                    text = "\(new)"
-                }
-                .onChange(of: focused) { _, isFocused in
-                    if !isFocused { text = "\(seconds)" }
-                }
-                .onAppear { text = "\(seconds)" }
-                .accessibilityLabel("Длительность подхода в секундах")
+            NumberField(value: $seconds, alignment: .center,
+                        unsetStyle: AnyShapeStyle(.white.opacity(0.35)),
+                        label: "Длительность подхода в секундах")
+                .tileNumberStyle()
         } onMinus: {
             seconds = max(0, seconds - 5)
         } onPlus: {
             seconds += 5
         }
+    }
+}
+
+private extension View {
+    /// Крупное число тайла: Oswald 44 на near-black карточке, лайм-курсор.
+    func tileNumberStyle() -> some View {
+        self
+            .font(.oswald(44, .bold))
+            .foregroundStyle(.white)
+            .tint(Color.fitGreen)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .frame(height: 44)
     }
 }
 

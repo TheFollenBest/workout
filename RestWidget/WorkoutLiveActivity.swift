@@ -8,6 +8,7 @@
 //  низ — полноширинный блок), компактные представления остаются узкими.
 //  Системные отступы регионов малы (у нижнего — почти нулевые), поэтому все
 //  регионы дополнительно отбиты вручную, иначе контент срезается скруглениями.
+//  Для Smart Stack на Apple Watch — отдельная узкая раскладка (семейство .small).
 //  Фирменные цвета: lime #C2F046 (тренировка) / cyan #27E0E6 (отдых).
 //
 
@@ -26,12 +27,15 @@ extension Color {
 struct WorkoutLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: WorkoutActivityAttributes.self) { context in
-            LockScreenView(context: context)
+            ActivityContentView(context: context)
                 .activityBackgroundTint(Color.black.opacity(0.55))
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
             dynamicIsland(context: context)
         }
+        // Без своей раскладки watchOS собирает плитку Smart Stack из compact-
+        // представлений островка — кнопок там нет, и отдых с часов не прервать.
+        .supplementalActivityFamilies([.small])
     }
 
     // MARK: - Dynamic Island
@@ -165,10 +169,8 @@ struct WorkoutLiveActivity: Widget {
 
 // MARK: - Кнопки управления отдыхом
 
-/// Работают везде, где показан контент Live Activity: экран блокировки,
-/// развёрнутый Dynamic Island и Smart Stack на Apple Watch (watchOS зеркалит
-/// активность с айфона сам). Нажатие выполняется в процессе приложения —
-/// система при необходимости поднимет его в фоне.
+/// Экран блокировки и развёрнутый Dynamic Island. Нажатие выполняется в
+/// процессе приложения — система при необходимости поднимет его в фоне.
 private struct RestControls: View {
     var body: some View {
         HStack(spacing: 8) {
@@ -192,6 +194,169 @@ private struct RestControls: View {
             .accessibilityLabel("Пропустить отдых")
         }
         .buttonStyle(.plain)
+    }
+}
+
+// MARK: - Выбор раскладки по месту показа
+
+private struct ActivityContentView: View {
+    @Environment(\.activityFamily) private var family
+    let context: ActivityViewContext<WorkoutActivityAttributes>
+
+    var body: some View {
+        if family == .small {
+            WatchActivityView(context: context)
+        } else {
+            LockScreenView(context: context)
+        }
+    }
+}
+
+// MARK: - Smart Stack на Apple Watch
+
+/// Плитка узкая, поэтому только главное: во время отдыха — таймер и кнопки
+/// «+15» / «Начать» (следующий подход сразу, не дожидаясь конца отдыха),
+/// во время работы — ближайший подход и кнопка «Записать» с весом и повторами
+/// как на экране тренировки, а когда подходов не осталось — общий прогресс.
+/// Нажатие на часах выполняется на айфоне, в процессе приложения, как и
+/// кнопки экрана блокировки.
+private struct WatchActivityView: View {
+    let context: ActivityViewContext<WorkoutActivityAttributes>
+
+    var body: some View {
+        if context.state.isResting, let end = context.state.restEndDate {
+            resting(until: end)
+        } else if let next = context.state.nextSet {
+            upcoming(next)
+        } else {
+            working
+        }
+    }
+
+    /// Упражнение сверху, а на кнопке — ровно то, что запишется.
+    private func upcoming(_ next: WorkoutActivityAttributes.ContentState.NextSet) -> some View {
+        VStack(spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(next.exerciseName)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text("\(next.number)/\(next.count)")
+                    .font(.caption2.weight(.bold))
+                    .monospacedDigit()
+                    .foregroundStyle(Color.lime)
+                    .layoutPriority(1)
+            }
+
+            Button(intent: LogSetIntent()) {
+                HStack(spacing: 5) {
+                    Image(systemName: "checkmark")
+                    Text(summary(of: next))
+                        .monospacedDigit()
+                }
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(.black)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(maxWidth: .infinity, minHeight: 36)
+                .background(Color.lime, in: .capsule)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Записать подход: \(summary(of: next))")
+        }
+    }
+
+    /// «80 кг × 8», «12 повт.», «20 кг · 45 с», «1:30».
+    private func summary(of next: WorkoutActivityAttributes.ContentState.NextSet) -> String {
+        let amount = next.isTimeBased
+            ? (next.reps < 60 ? "\(next.reps) с" : String(format: "%d:%02d", next.reps / 60, next.reps % 60))
+            : "\(next.reps)"
+        guard next.weight > 0 else {
+            return next.isTimeBased ? amount : "\(amount) повт."
+        }
+        let weight = next.weight.formatted(
+            .number.precision(.fractionLength(0...2)).locale(Locale(identifier: "ru_RU"))
+        )
+        return next.isTimeBased ? "\(weight) кг · \(amount)" : "\(weight) кг × \(amount)"
+    }
+
+    private func resting(until end: Date) -> some View {
+        VStack(spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(timerInterval: Date.now...end, countsDown: true)
+                    .font(.system(size: 26, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .multilineTextAlignment(.leading)
+                    .foregroundStyle(Color.cyanFit)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text("ОТДЫХ")
+                    .font(.caption2.weight(.bold))
+                    .tracking(0.6)
+                    .foregroundStyle(Color.cyanFit)
+                    .layoutPriority(1)
+            }
+
+            HStack(spacing: 6) {
+                Button(intent: ExtendRestIntent()) {
+                    Text("+15")
+                        .font(.footnote.weight(.bold))
+                        .monospacedDigit()
+                        .foregroundStyle(Color.cyanFit)
+                        .frame(width: 50, height: 32)
+                        .background(Color.cyanFit.opacity(0.18), in: .capsule)
+                }
+                .accessibilityLabel("Продлить отдых на 15 секунд")
+
+                Button(intent: SkipRestIntent()) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "play.fill")
+                        Text("Начать")
+                    }
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(.black)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .frame(maxWidth: .infinity, minHeight: 32)
+                    .background(Color.lime, in: .capsule)
+                }
+                .accessibilityLabel("Начать следующий подход")
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private var working: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: "figure.strengthtraining.traditional")
+                    .foregroundStyle(Color.lime)
+                Text(context.attributes.dayName)
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+            }
+            .font(.footnote.weight(.semibold))
+
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: 1) {
+                    Text("\(context.state.setsDone)")
+                        .foregroundStyle(Color.lime)
+                    Text("/\(context.state.setsTotal)")
+                        .foregroundStyle(.secondary)
+                }
+                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                Text("подходов")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            .lineLimit(1)
+
+            SetsBar(done: context.state.setsDone, total: context.state.setsTotal, height: 5)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

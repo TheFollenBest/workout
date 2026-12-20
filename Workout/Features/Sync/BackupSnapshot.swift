@@ -80,6 +80,7 @@ struct LoggedSetDTO: Codable {
     var isWarmup: Bool?
     var rpe: Int?
     var note: String?
+    var leverWeight: Double?
 }
 
 struct BodyEntryDTO: Codable {
@@ -148,7 +149,8 @@ enum BackupService {
                         note: ex.note,
                         sets: ex.sortedSets.map { s in
                             LoggedSetDTO(weight: s.weight, reps: s.reps, order: s.order,
-                                         done: s.done, isWarmup: s.isWarmup, rpe: s.rpe, note: s.note)
+                                         done: s.done, isWarmup: s.isWarmup, rpe: s.rpe, note: s.note,
+                                         leverWeight: s.leverWeight)
                         }
                     )
                 }
@@ -229,7 +231,8 @@ enum BackupService {
                     logged.sets.append(
                         LoggedSet(weight: setDTO.weight, reps: setDTO.reps, order: setDTO.order,
                                   done: setDTO.done, isWarmup: setDTO.isWarmup,
-                                  rpe: setDTO.rpe, note: setDTO.note)
+                                  rpe: setDTO.rpe, note: setDTO.note,
+                                  leverWeight: setDTO.leverWeight)
                     )
                 }
                 session.exercises.append(logged)

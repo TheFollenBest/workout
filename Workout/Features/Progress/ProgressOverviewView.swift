@@ -259,10 +259,9 @@ private struct ProgressRow: View {
             }
 
             VStack(alignment: .trailing, spacing: 1) {
-                Text(currentText)
+                RollingNumber(currentText)
                     .font(.oswald(22, .bold))
                     .foregroundStyle(.primary)
-                    .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 if points.count > 1, delta != 0 {

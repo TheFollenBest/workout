@@ -76,22 +76,16 @@ private struct SetEditorRow: View {
             HStack {
                 Text("Вес, кг")
                     .font(.subheadline)
-                Spacer()
-                TextField("0", value: $set.weight, format: .number)
-                    .keyboardType(.decimalPad)
-                    .multilineTextAlignment(.trailing)
-                    .frame(width: 90)
-                    .monospacedDigit()
+                Spacer(minLength: 12)
+                NumberField(value: $set.weight, label: "Вес в килограммах")
+                    .frame(width: 96)
             }
             HStack {
                 Text(isTimeBased ? "Секунды" : "Повторы")
                     .font(.subheadline)
-                Spacer()
-                TextField("0", value: $set.reps, format: .number)
-                    .keyboardType(.numberPad)
-                    .multilineTextAlignment(.trailing)
-                    .frame(width: 90)
-                    .monospacedDigit()
+                Spacer(minLength: 12)
+                NumberField(value: $set.reps, label: isTimeBased ? "Секунды" : "Повторы")
+                    .frame(width: 96)
             }
             Toggle("Разминочный", isOn: Binding(
                 get: { set.isWarmup == true },

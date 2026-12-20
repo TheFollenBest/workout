@@ -21,6 +21,8 @@ final class LoggedSet {
     var rpe: Int?
     /// Пометка к конкретному подходу: «в отказ», «дропсет», «сбилась техника».
     var note: String?
+    /// Довесок рычага тренажёра, уже входящий в `weight`; nil — рычаг выключен.
+    var leverWeight: Double?
     var exercise: LoggedExercise?
 
     init(
@@ -30,7 +32,8 @@ final class LoggedSet {
         done: Bool = false,
         isWarmup: Bool? = nil,
         rpe: Int? = nil,
-        note: String? = nil
+        note: String? = nil,
+        leverWeight: Double? = nil
     ) {
         self.weight = weight
         self.reps = reps
@@ -39,6 +42,7 @@ final class LoggedSet {
         self.isWarmup = isWarmup
         self.rpe = rpe
         self.note = note
+        self.leverWeight = leverWeight
     }
 
     /// Рабочий (не разминочный) выполненный подход.

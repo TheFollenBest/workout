@@ -120,10 +120,9 @@ struct SchemeTile: View {
                 .font(.caption2.weight(.bold))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
-            Text(value)
+            RollingNumber(value)
                 .font(.oswald(28, .bold))
                 .foregroundStyle(.primary)
-                .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
             HStack(spacing: 6) {
@@ -169,10 +168,9 @@ struct StatTileBox: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
             HStack(alignment: .firstTextBaseline, spacing: 2) {
-                Text(value)
+                RollingNumber(value)
                     .font(.oswald(28, .bold))
                     .foregroundStyle(color)
-                    .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 if let unit {

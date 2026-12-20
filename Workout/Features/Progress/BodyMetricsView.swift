@@ -44,7 +44,7 @@ struct BodyMetricsView: View {
                     metricPicker
 
                     HStack(spacing: 10) {
-                        StatTileBox(title: "текущий", value: current.map(Format.number) ?? "—",
+                        StatTileBox(title: "текущий", value: current.map { Format.number($0) } ?? "—",
                                     unit: current != nil ? metric.unit : nil, color: .fitGreen)
                         StatTileBox(title: "замеров", value: "\(points.count)", color: .primary)
                         StatTileBox(
@@ -256,10 +256,10 @@ struct BodyEntryEditorView: View {
                     numberField("Вес", value: $weight)
                 }
                 Section("Обхваты, см (необязательно)") {
-                    numberField("Грудь", value: $chest)
-                    numberField("Талия", value: $waist)
-                    numberField("Бёдра", value: $hips)
-                    numberField("Рука", value: $arm)
+                    numberField("Грудь", value: $chest, placeholder: "—")
+                    numberField("Талия", value: $waist, placeholder: "—")
+                    numberField("Бёдра", value: $hips, placeholder: "—")
+                    numberField("Рука", value: $arm, placeholder: "—")
                 }
                 Section("Заметка") {
                     TextField("натощак, после тренировки…", text: $note, axis: .vertical)
@@ -281,15 +281,12 @@ struct BodyEntryEditorView: View {
         }
     }
 
-    private func numberField(_ title: String, value: Binding<Double>) -> some View {
+    private func numberField(_ title: String, value: Binding<Double>, placeholder: String = "0") -> some View {
         HStack {
             Text(title)
-            Spacer()
-            TextField("0", value: value, format: .number)
-                .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
-                .frame(width: 90)
-                .monospacedDigit()
+            Spacer(minLength: 12)
+            NumberField(value: value, placeholder: placeholder, label: title)
+                .frame(width: 96)
         }
     }
 

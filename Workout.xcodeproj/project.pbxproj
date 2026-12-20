@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		DDDD0000000000000000A00B /* RestWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DDDD0000000000000000A001 /* RestWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EEEE0000000000000000B00B /* WorkoutWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = EEEE0000000000000000B001 /* WorkoutWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -17,6 +18,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = DDDD0000000000000000A003;
 			remoteInfo = RestWidgetExtension;
+		};
+		EEEE0000000000000000B00D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 96E8D6D62FD208B100AFAC40 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EEEE0000000000000000B003;
+			remoteInfo = WorkoutWatch;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -32,11 +40,23 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EEEE0000000000000000B00A /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				EEEE0000000000000000B00B /* WorkoutWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		96E8D6DE2FD208B100AFAC40 /* Workout.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Workout.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DDDD0000000000000000A001 /* RestWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RestWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EEEE0000000000000000B001 /* WorkoutWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WorkoutWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -56,6 +76,13 @@
 			);
 			target = DDDD0000000000000000A003 /* RestWidgetExtension */;
 		};
+		EEEE0000000000000000B00E /* Exceptions for "Workout" folder in "WorkoutWatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/WatchProtocol.swift,
+			);
+			target = EEEE0000000000000000B003 /* WorkoutWatch */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -63,6 +90,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				DDDD0000000000000000A00E /* Exceptions for "Workout" folder in "RestWidgetExtension" target */,
+				EEEE0000000000000000B00E /* Exceptions for "Workout" folder in "WorkoutWatch" target */,
 			);
 			path = Workout;
 			sourceTree = "<group>";
@@ -73,6 +101,11 @@
 				DDDD0000000000000000A00F /* Exceptions for "RestWidget" folder in "RestWidgetExtension" target */,
 			);
 			path = RestWidget;
+			sourceTree = "<group>";
+		};
+		EEEE0000000000000000B002 /* WorkoutWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WorkoutWatch;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -92,6 +125,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EEEE0000000000000000B005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -100,6 +140,7 @@
 			children = (
 				96E8D6E02FD208B100AFAC40 /* Workout */,
 				DDDD0000000000000000A002 /* RestWidget */,
+				EEEE0000000000000000B002 /* WorkoutWatch */,
 				96E8D6DF2FD208B100AFAC40 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -109,6 +150,7 @@
 			children = (
 				96E8D6DE2FD208B100AFAC40 /* Workout.app */,
 				DDDD0000000000000000A001 /* RestWidgetExtension.appex */,
+				EEEE0000000000000000B001 /* WorkoutWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -124,11 +166,13 @@
 				96E8D6DB2FD208B100AFAC40 /* Frameworks */,
 				96E8D6DC2FD208B100AFAC40 /* Resources */,
 				DDDD0000000000000000A00A /* Embed Foundation Extensions */,
+				EEEE0000000000000000B00A /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				DDDD0000000000000000A00C /* PBXTargetDependency */,
+				EEEE0000000000000000B00C /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				96E8D6E02FD208B100AFAC40 /* Workout */,
@@ -162,6 +206,28 @@
 			productReference = DDDD0000000000000000A001 /* RestWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		EEEE0000000000000000B003 /* WorkoutWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EEEE0000000000000000B007 /* Build configuration list for PBXNativeTarget "WorkoutWatch" */;
+			buildPhases = (
+				EEEE0000000000000000B004 /* Sources */,
+				EEEE0000000000000000B005 /* Frameworks */,
+				EEEE0000000000000000B006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				EEEE0000000000000000B002 /* WorkoutWatch */,
+			);
+			name = WorkoutWatch;
+			packageProductDependencies = (
+			);
+			productName = WorkoutWatch;
+			productReference = EEEE0000000000000000B001 /* WorkoutWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -170,13 +236,16 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2630;
-				LastUpgradeCheck = 2630;
+				LastUpgradeCheck = 2710;
 				TargetAttributes = {
 					96E8D6DD2FD208B100AFAC40 = {
 						CreatedOnToolsVersion = 26.3;
 					};
 					DDDD0000000000000000A003 = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					EEEE0000000000000000B003 = {
+						CreatedOnToolsVersion = 27.1;
 					};
 				};
 			};
@@ -196,6 +265,7 @@
 			targets = (
 				96E8D6DD2FD208B100AFAC40 /* Workout */,
 				DDDD0000000000000000A003 /* RestWidgetExtension */,
+				EEEE0000000000000000B003 /* WorkoutWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -209,6 +279,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		DDDD0000000000000000A006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EEEE0000000000000000B006 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -232,6 +309,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EEEE0000000000000000B004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -239,6 +323,11 @@
 			isa = PBXTargetDependency;
 			target = DDDD0000000000000000A003 /* RestWidgetExtension */;
 			targetProxy = DDDD0000000000000000A00D /* PBXContainerItemProxy */;
+		};
+		EEEE0000000000000000B00C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EEEE0000000000000000B003 /* WorkoutWatch */;
+			targetProxy = EEEE0000000000000000B00D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -278,6 +367,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 75TJC649LC;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -301,6 +391,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -341,6 +432,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 75TJC649LC;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -357,6 +449,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -369,7 +462,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 75TJC649LC;
+				ENABLE_ONLY_ACTIVE_RESOURCES = "$(WORKOUT_ACTIVE_RESOURCES_$(TARGET_DEVICE_PLATFORM_NAME):default=YES)";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Тренировки";
@@ -393,6 +486,8 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				WORKOUT_ACTIVE_RESOURCES_watchos = NO;
+				WORKOUT_ACTIVE_RESOURCES_watchsimulator = NO;
 			};
 			name = Debug;
 		};
@@ -403,7 +498,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 75TJC649LC;
+				ENABLE_ONLY_ACTIVE_RESOURCES = "$(WORKOUT_ACTIVE_RESOURCES_$(TARGET_DEVICE_PLATFORM_NAME):default=YES)";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Тренировки";
@@ -427,6 +522,8 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				WORKOUT_ACTIVE_RESOURCES_watchos = NO;
+				WORKOUT_ACTIVE_RESOURCES_watchsimulator = NO;
 			};
 			name = Release;
 		};
@@ -439,7 +536,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 75TJC649LC;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RestWidget/Info.plist;
@@ -474,7 +570,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 75TJC649LC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = RestWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Тренировки";
@@ -494,6 +589,71 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EEEE0000000000000000B008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Тренировки";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = my.pers.worcout.app;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = my.pers.worcout.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		EEEE0000000000000000B009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Тренировки";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = my.pers.worcout.app;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = my.pers.worcout.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Release;
 		};
@@ -523,6 +683,15 @@
 			buildConfigurations = (
 				DDDD0000000000000000A008 /* Debug */,
 				DDDD0000000000000000A009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EEEE0000000000000000B007 /* Build configuration list for PBXNativeTarget "WorkoutWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EEEE0000000000000000B008 /* Debug */,
+				EEEE0000000000000000B009 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

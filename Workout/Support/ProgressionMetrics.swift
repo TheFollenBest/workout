@@ -159,6 +159,54 @@ enum ProgressionAnalyzer {
         let advice: String?
     }
 
+    /// Рабочие подходы упражнения с последней завершённой тренировки.
+    struct LastPerformance {
+        let date: Date
+        let sets: [(weight: Double, reps: Int, lever: Double?)]
+        let isTimeBased: Bool
+
+        var topWeight: Double { sets.map(\.weight).max() ?? 0 }
+
+        /// Повторы первого подхода с рабочим весом: с ними и начинать сегодня.
+        var topReps: Int {
+            sets.first { $0.weight == topWeight }?.reps ?? sets.first?.reps ?? 0
+        }
+
+        /// Был ли включён рычаг в подходе с рабочим весом.
+        var topLever: Double? {
+            sets.first { $0.weight == topWeight }?.lever
+        }
+
+        /// «60 кг × 10, 10, 8» либо «45 с, 60 с».
+        var summary: String {
+            let reps = sets.map { isTimeBased ? Format.seconds($0.reps) : "\($0.reps)" }
+                .joined(separator: ", ")
+            if isTimeBased {
+                return topWeight > 0 ? "\(Format.weight(topWeight)) × \(reps)" : reps
+            }
+            return "\(Format.weight(topWeight)) × \(reps)"
+        }
+    }
+
+    static func lastPerformance(for name: String, in sessions: [WorkoutSession]) -> LastPerformance? {
+        let latest = sessions
+            .filter { $0.isCompleted }
+            .sorted { $0.date > $1.date }
+        for session in latest {
+            let exercises = session.exercises.filter { $0.exerciseName == name }
+            let sets = exercises
+                .flatMap(\.sortedSets)
+                .filter { $0.isWorking && $0.reps > 0 }
+            guard !sets.isEmpty else { continue }
+            return LastPerformance(
+                date: session.date,
+                sets: sets.map { ($0.weight, $0.reps, $0.leverWeight) },
+                isTimeBased: exercises.contains { $0.isTimeBased == true }
+            )
+        }
+        return nil
+    }
+
     /// Разбор прошлой тренировки: сводка подходов и рекомендация по весу.
     /// Вес поднимаем, только когда в прошлый раз закрыт верх диапазона во всех
     /// рабочих подходах — это и есть обычная линейная прогрессия.

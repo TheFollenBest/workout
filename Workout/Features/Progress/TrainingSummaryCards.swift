@@ -43,10 +43,9 @@ struct StreakCard: View {
 
     private func stat(value: String, label: String, color: Color) -> some View {
         VStack(spacing: 3) {
-            Text(value)
+            RollingNumber(value)
                 .font(.oswald(26, .bold))
                 .foregroundStyle(color)
-                .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Text(label)

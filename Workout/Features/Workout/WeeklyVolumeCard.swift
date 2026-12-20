@@ -47,21 +47,18 @@ struct WeeklyVolumeCard: View {
                     .foregroundStyle(.white.opacity(0.55))
                 Spacer()
                 if let delta = deltaPercent {
-                    Text(delta >= 0 ? "+\(delta)% к прошлой" : "\(delta)% к прошлой")
+                    RollingNumber(delta >= 0 ? "+\(delta)% к прошлой" : "\(delta)% к прошлой")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(delta >= 0 ? Color.fitGreen : Color.fitRed)
-                        .contentTransition(.numericText())
                 }
             }
 
             // Hero-число: тоннаж (число и единица разнесены, «12,3 т тоннаж» было тавтологией)
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 let parts = Format.volumeParts(stats.volume)
-                Text(parts.value)
+                RollingNumber(parts.value)
                     .font(.oswald(58, .bold))
                     .foregroundStyle(.white)
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 Text(parts.unit)

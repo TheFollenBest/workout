@@ -61,6 +61,44 @@ final class WorkoutSession {
         exercises.reduce(0) { $0 + $1.workingSets.count }
     }
 
+    /// Упражнение для следующего подхода: текущее, пока в нём есть незакрытые
+    /// подходы, затем ближайшее незакрытое дальше по порядку (и с начала).
+    func upcomingExercise(from current: LoggedExercise?) -> LoggedExercise? {
+        let ordered = sortedExercises
+        guard let current, let start = ordered.firstIndex(where: { $0 === current }) else {
+            return ordered.first(where: \.hasPendingSet)
+        }
+        return (ordered[start...] + ordered[..<start]).first(where: \.hasPendingSet)
+    }
+
+    /// Номер суперсета берётся из плана: в сессии его копия не нужна.
+    func supersetGroup(of exercise: LoggedExercise) -> Int? {
+        day?.exercises.first { $0.name == exercise.exerciseName }?.supersetGroup
+    }
+
+    /// Следующее по порядку упражнение, если оно в том же суперсете.
+    func supersetPartner(after exercise: LoggedExercise) -> LoggedExercise? {
+        let ordered = sortedExercises
+        guard let index = ordered.firstIndex(where: { $0 === exercise }),
+              index + 1 < ordered.count,
+              let group = supersetGroup(of: exercise),
+              supersetGroup(of: ordered[index + 1]) == group
+        else { return nil }
+        return ordered[index + 1]
+    }
+
+    /// Пропуск упражнения: незакрытые подходы снимаются, чтобы не мешали
+    /// завершению, а записанное сохраняется. Пустое упражнение уходит целиком.
+    func skipPendingSets(of exercise: LoggedExercise) {
+        let pending = exercise.sets.filter { !$0.done }
+        exercise.sets.removeAll { !$0.done }
+        for set in pending { modelContext?.delete(set) }
+        if exercise.sets.isEmpty {
+            exercises.removeAll { $0 === exercise }
+            modelContext?.delete(exercise)
+        }
+    }
+
     /// Длительность завершённой тренировки; nil — пока не завершена.
     var duration: TimeInterval? {
         guard let finishedAt else { return nil }

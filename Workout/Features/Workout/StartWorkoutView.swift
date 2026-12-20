@@ -93,6 +93,7 @@ struct StartWorkoutView: View {
             ) { session in
                 Button("Удалить", role: .destructive) {
                     context.delete(session)
+                    RestController.shared.endWorkout()
                     sessionToDiscard = nil
                 }
                 Button("Отмена", role: .cancel) { sessionToDiscard = nil }
@@ -306,10 +307,12 @@ struct StartWorkoutView: View {
                 isTimeBased: planExercise.isTimeBased,
                 restSeconds: planExercise.restSeconds
             )
-            let suggestedWeight = lastWeight(for: planExercise.name) ?? planExercise.targetWeight ?? 0
+            let last = ProgressionAnalyzer.lastPerformance(for: planExercise.name, in: completedSessions)
+            let suggestedWeight = last?.topWeight ?? planExercise.targetWeight ?? 0
             for setIndex in 0..<max(planExercise.targetSets, 1) {
                 logged.sets.append(
-                    LoggedSet(weight: suggestedWeight, reps: planExercise.targetReps, order: setIndex)
+                    LoggedSet(weight: suggestedWeight, reps: planExercise.targetReps, order: setIndex,
+                              leverWeight: last?.topLever)
                 )
             }
             session.exercises.append(logged)
@@ -334,10 +337,6 @@ struct StartWorkoutView: View {
         )
         context.insert(session)
         activeSession = session
-    }
-
-    private func lastWeight(for name: String) -> Double? {
-        ProgressionAnalyzer.points(for: name, in: completedSessions).last?.maxWeight
     }
 }
 

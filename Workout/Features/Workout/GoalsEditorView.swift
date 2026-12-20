@@ -19,8 +19,11 @@ struct GoalsEditorView: View {
     @AppStorage(GoalKey.volume) private var goalVolume = GoalKey.defaultVolume
     @AppStorage(GoalKey.rest) private var restDuration = GoalKey.defaultRest
     @AppStorage(AppearanceMode.storageKey) private var appearanceRaw = AppearanceMode.system.rawValue
+    @AppStorage(GymKey.leverWeight) private var leverWeight = GymKey.defaultLeverWeight
+    @AppStorage(GymKey.plates) private var platesRaw = GymKey.defaultPlates
 
     private var stats: WeeklyStats { WeeklyStats(sessions: sessions) }
+    private var plates: [Double] { GymKey.plates(from: platesRaw) }
 
     private var appearanceMode: AppearanceMode { AppearanceMode(rawValue: appearanceRaw) ?? .system }
 
@@ -62,6 +65,16 @@ struct GoalsEditorView: View {
                                    onPlus: { restDuration = min(300, restDuration + 15) })
                 }
 
+                VStack(alignment: .leading, spacing: 11) {
+                    Eyebrow("Зал")
+                    GoalStepperRow(symbol: "plus.circle.fill", color: .fitCyan,
+                                   label: "Рычаг тренажёра, кг",
+                                   value: leverWeight > 0 ? Format.number(leverWeight) : "Нет",
+                                   onMinus: { leverWeight = max(0, leverWeight - GymKey.leverStep) },
+                                   onPlus: { leverWeight = min(GymKey.leverMax, leverWeight + GymKey.leverStep) })
+                    platesPicker
+                }
+
                 VStack(alignment: .leading, spacing: 8) {
                     Eyebrow("Оформление")
                     Picker("Тема", selection: appearance) {
@@ -93,6 +106,65 @@ struct GoalsEditorView: View {
         .preferredColorScheme(appearanceMode.colorScheme)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+    }
+
+    /// Какие блины есть в зале: из них собирается вес в наборе блинами.
+    private var platesPicker: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 13) {
+                Image(systemName: "circle.circle")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(Color.fitOrange)
+                    .frame(width: 38, height: 38)
+                    .background(Color.fitOrange.opacity(0.14), in: .rect(cornerRadius: 11))
+                Text("Блины в зале, кг")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+            }
+            FlowLayout(spacing: 7) {
+                ForEach(GymKey.plateOptions, id: \.self) { plate in
+                    plateChip(plate)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 15)
+        .padding(.vertical, 12)
+        .background(Color.cardSurfaceDeep, in: .rect(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.cardBorder, lineWidth: 0.5))
+    }
+
+    private func plateChip(_ plate: Double) -> some View {
+        let selected = plates.contains(plate)
+        return Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            var updated = plates
+            if selected {
+                guard updated.count > 1 else { return }
+                updated.removeAll { $0 == plate }
+            } else {
+                updated.append(plate)
+            }
+            withAnimation(.snappy(duration: 0.15)) { platesRaw = GymKey.raw(from: updated) }
+        } label: {
+            Text(Format.number(plate))
+                .font(.subheadline.weight(.bold))
+                .monospacedDigit()
+                .foregroundStyle(selected ? AnyShapeStyle(.black) : AnyShapeStyle(.secondary))
+                .frame(minWidth: 44, minHeight: 36)
+                .padding(.horizontal, 4)
+                .background {
+                    if selected {
+                        Capsule().fill(Color.fitGreen)
+                    } else {
+                        Capsule().fill(Color.cardSurface)
+                        Capsule().strokeBorder(Color.cardBorder, lineWidth: 0.5)
+                    }
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Блин \(Format.weight(plate))")
+        .accessibilityAddTraits(selected ? [.isSelected, .isButton] : .isButton)
     }
 
     private var previewBars: some View {
@@ -150,10 +222,9 @@ private struct GoalStepperRow: View {
 
             HStack(spacing: 12) {
                 stepButton("minus", onMinus)
-                Text(value)
+                RollingNumber(value)
                     .font(.oswald(22, .bold))
                     .foregroundStyle(.primary)
-                    .monospacedDigit()
                     .lineLimit(1)
                     .fixedSize()
                     .frame(minWidth: 40)

@@ -19,7 +19,28 @@ struct ExtendRestIntent: LiveActivityIntent {
     static var isDiscoverable: Bool = false
 
     func perform() async throws -> some IntentResult {
+        await RestController.shared.refreshNotificationAuthorization()
         await MainActor.run { RestController.shared.extend(by: 15) }
+        return .result()
+    }
+}
+
+/// Запись подхода трогает модели SwiftData, а они в виджет-таргет не входят.
+/// Поэтому сама логика живёт в приложении (`WatchSetLogger`) и подключается
+/// при его запуске, в том числе фоновом, а intent только вызывает её.
+@MainActor
+enum SetLoggingHook {
+    static var perform: (@MainActor () async -> Void)?
+}
+
+/// «Записать» — закрыть ближайший подход теми значениями, что видны на часах.
+struct LogSetIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Записать подход"
+    static var description = IntentDescription("Записывает ближайший подход и запускает отдых.")
+    static var isDiscoverable: Bool = false
+
+    func perform() async throws -> some IntentResult {
+        await SetLoggingHook.perform?()
         return .result()
     }
 }

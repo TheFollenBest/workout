@@ -113,7 +113,7 @@ struct ExerciseEditorView: View {
                                     HStack {
                                         Text("Верхняя граница").font(.subheadline)
                                         Spacer()
-                                        Text("\(targetRepsMax)").font(.oswald(20, .bold)).monospacedDigit()
+                                        RollingNumber("\(targetRepsMax)").font(.oswald(20, .bold))
                                     }
                                 }
                                 .padding(.horizontal, 14).padding(.vertical, 6)

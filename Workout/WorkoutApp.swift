@@ -33,7 +33,10 @@ struct WorkoutApp: App {
         } catch {
             fatalError("Не удалось создать хранилище данных: \(error)")
         }
+        WatchSetLogger.shared.register(container: container)
+        WatchBridge.shared.activate()
         SampleData.seedIfNeeded(container.mainContext)
+        SampleData.addSplitIfNeeded(container.mainContext)
     }
 
     /// Крупные и компактные заголовки навигации — фирменным Oswald,
@@ -46,6 +49,15 @@ struct WorkoutApp: App {
         UINavigationBar.appearance().standardAppearance = appearance
         UINavigationBar.appearance().scrollEdgeAppearance = appearance
         UINavigationBar.appearance().compactAppearance = appearance
+    }
+
+    /// Без незавершённой тренировки Live Activity осиротела: сессию заменило
+    /// восстановление из копии или процесс выгрузили до закрытия активности.
+    private func endOrphanedWorkout() {
+        var descriptor = FetchDescriptor<WorkoutSession>(predicate: #Predicate { !$0.isCompleted })
+        descriptor.fetchLimit = 1
+        guard (try? container.mainContext.fetchCount(descriptor)) == 0 else { return }
+        RestController.shared.endWorkout()
     }
 
     var body: some Scene {
@@ -70,6 +82,7 @@ struct WorkoutApp: App {
                     showSplash = false
                 }
             }
+            .task { endOrphanedWorkout() }
             // Проверка облака при запуске: предложить более свежую копию.
             .task {
                 await sync.checkRemote(context: container.mainContext)
@@ -80,6 +93,7 @@ struct WorkoutApp: App {
             .onChange(of: scenePhase) { _, phase in
                 switch phase {
                 case .active:
+                    endOrphanedWorkout()
                     // Возврат в приложение — заглянуть, не появилась ли копия свежее.
                     Task { await sync.checkRemote(context: container.mainContext) }
                 case .background:

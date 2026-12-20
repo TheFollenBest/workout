@@ -9,7 +9,7 @@
 import ActivityKit
 import Foundation
 
-struct WorkoutActivityAttributes: ActivityAttributes {
+nonisolated struct WorkoutActivityAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable {
         /// Выполнено подходов.
         var setsDone: Int
@@ -19,6 +19,22 @@ struct WorkoutActivityAttributes: ActivityAttributes {
         var restEndDate: Date?
         /// Полная длительность текущего отдыха (для полосы прогресса).
         var restDuration: TimeInterval
+        /// Ближайший подход: его показывают часы и записывает кнопка «Записать».
+        /// nil — незакрытых подходов не осталось.
+        var nextSet: NextSet? = nil
+
+        struct NextSet: Codable, Hashable {
+            var exerciseName: String
+            /// Порядок упражнения в сессии — по нему подход находится в базе.
+            var exerciseOrder: Int
+            /// «Подход 2 из 4».
+            var number: Int
+            var count: Int
+            var weight: Double
+            /// Повторы, а у упражнений на время — секунды.
+            var reps: Int
+            var isTimeBased: Bool
+        }
 
         var isResting: Bool {
             guard let restEndDate else { return false }
